@@ -174,7 +174,7 @@
             <label class="inline-flex items-center gap-1.5 text-xs font-bold bg-slate-100 px-3 py-1.5 rounded-xl cursor-pointer">
               <input id="subwayFreePlay" type="checkbox" checked class="rounded" /> 免費試玩 / Free Play
             </label>
-            <button onclick="speakAmericanTwice(runner.target, 0.85)" class="px-3 py-1.5 rounded-xl bg-amber-200 text-amber-950 text-xs font-bold btn-pop">🔊 聽兩遍 (US)</button>
+            <button onclick="speakAmericanOnce(runner.target, 0.86)" class="px-3 py-1.5 rounded-xl bg-amber-200 text-amber-950 text-xs font-bold btn-pop">🔊 聽一遍 (US)</button>
             <button onclick="startSubwayRun()" class="px-4 py-2 rounded-xl bg-sky-600 text-white font-black btn-pop">開跑 · Start Run</button>
           </div>
         </div>
@@ -289,15 +289,15 @@
       { id: 'bed', label: 'go to bed', third: 'goes to bed', time: '9:30 p.m.', emoji: '🛏️' }
     ];
     const LEVELS = [
-      { id: 1, title: '聽音選活動 · Listen', skills: '🎧 播2遍', art: '🎧' },
+      { id: 1, title: '聽音選活動 · Listen', skills: '🎧 聽力', art: '🎧' },
       { id: 2, title: '重組句子 · Build', skills: '🧱 排句', art: '🧱' },
       { id: 3, title: '聽字找格 · Hunt', skills: '🔍 盲聽', art: '🔍' },
-      { id: 4, title: 'oi/oy 聽辨 · Phonics', skills: '🪙 播2遍', art: '🪙' },
-      { id: 5, title: 'ou/ow 拼字 · Spell', skills: '☁️ 盲聽', art: '☁️' },
-      { id: 6, title: '三單文法 · Grammar', skills: '🧩 辨析', art: '🧩' },
-      { id: 7, title: '作息時間 · Time', skills: '⏰ 播2遍', art: '⏰' },
-      { id: 8, title: '圖文閱讀 · Reading', skills: '📖 理解', art: '📖' },
-      { id: 9, title: 'U1-U2 聽寫 · Dictation', skills: '🚌 播2遍', art: '🚌' },
+      { id: 4, title: 'oi/oy 聽辨 · Phonics', skills: '🪙 聽力', art: '🪙' },
+      { id: 5, title: 'ou/ow 拼字 · Spell', skills: '☁️ 聽寫', art: '☁️' },
+      { id: 6, title: '三單文法 · Grammar', skills: '🧩 文法', art: '🧩' },
+      { id: 7, title: '作息時間 · Time', skills: '⏰ 聽力', art: '⏰' },
+      { id: 8, title: '聽句答問 · Q&A', skills: '📖 聽問', art: '📖' },
+      { id: 9, title: 'U1-U2 聽寫 · Dictation', skills: '🚌 填空', art: '🚌' },
       { id: 10, title: '雙人對戰 · Duel', skills: '⚔️ 解鎖', art: '⚔️' }
     ];
 
@@ -316,8 +316,7 @@
       return a;
     }
 
-    // 美式發音選聲器 + 自動播放兩遍
-    let speechTimer = null;
+    // 美式發音（只播 1 遍）
     function pickAmericanVoice() {
       if (!('speechSynthesis' in window)) return null;
       const voices = window.speechSynthesis.getVoices() || [];
@@ -332,25 +331,15 @@
       }
       return null;
     }
-    function speakOnce(text, rate = 0.86, onEnd = null) {
-      if (!('speechSynthesis' in window)) return;
-      const u = new SpeechSynthesisUtterance(String(text || '').replace(/'/g, ''));
+    function speakAmericanOnce(text, rate = 0.88) {
+      if (!('speechSynthesis' in window) || !text) return;
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(String(text).replace(/'/g, ''));
       u.lang = 'en-US';
       u.rate = rate;
       const v = pickAmericanVoice();
       if (v) u.voice = v;
-      if (onEnd) u.onend = onEnd;
       window.speechSynthesis.speak(u);
-    }
-    function speakAmericanTwice(text, rate = 0.86) {
-      if (!('speechSynthesis' in window) || !text) return;
-      clearTimeout(speechTimer);
-      window.speechSynthesis.cancel();
-      speakOnce(text, rate, () => {
-        speechTimer = setTimeout(() => {
-          speakOnce(text, rate);
-        }, 700);
-      });
     }
     if ('speechSynthesis' in window) {
       window.speechSynthesis.onvoiceschanged = () => pickAmericanVoice();
@@ -365,11 +354,11 @@
     }
     function loadState() {
       try {
-        const saved = JSON.parse(localStorage.getItem('g5_stadium_state_v6') || '{}');
+        const saved = JSON.parse(localStorage.getItem('g5_stadium_state_v7') || '{}');
         state = { ...state, ...saved, config: { ...DEFAULT_CONFIG, ...(saved.config || {}) } };
       } catch (e) {}
     }
-    function saveState() { localStorage.setItem('g5_stadium_state_v6', JSON.stringify(state)); }
+    function saveState() { localStorage.setItem('g5_stadium_state_v7', JSON.stringify(state)); }
     function getStudentKey(cls, seat) { return `${String(cls).trim()}_${Number(seat)}`; }
     function persistCurrentStudentProfile() {
       if (!state.student) return;
@@ -460,7 +449,7 @@
     }
     function openOralSection() { switchTab('oral'); startOralExam(); }
 
-    // ================= 10 道關卡（防洩題 + 排句 + 播兩遍） =================
+    // ================= 10 道關卡 =================
     function renderLevelsGrid() {
       const grid = document.getElementById('levelsGrid');
       grid.innerHTML = LEVELS.map(lv => {
@@ -474,7 +463,7 @@
         </button>`;
       }).join('');
     }
-    function closeLevelModal() { clearTimeout(speechTimer); if ('speechSynthesis' in window) window.speechSynthesis.cancel(); document.getElementById('levelModal').classList.add('hidden'); }
+    function closeLevelModal() { if ('speechSynthesis' in window) window.speechSynthesis.cancel(); document.getElementById('levelModal').classList.add('hidden'); }
 
     let lvQueue = [], lvIdx = 0, lvCorrect = 0, lvIdActive = 1, answeredThisQ = false, builderPicked = [];
 
@@ -503,13 +492,12 @@
 
       if (id === 1) {
         lvQueue = shuffle(FREE_TIME_ACTS).slice(0, 5).map(t => ({
-          kind: 'mcq', art: '🎧', prompt: '盲聽兩遍，選出她自由時間做的事：',
+          kind: 'mcq', art: '🎧', prompt: '聽句子（播 1 遍），選出她自由時間做的事：',
           speak: `She ${t.third} in her free time.`, answerText: t.label,
           opts: buildMcqOptions(t, FREE_TIME_ACTS, x => x.id, x => x.label, 4)
         }));
         renderMcqLevel();
       } else if (id === 2) {
-        // Lv.2 改為「重組句子（Sentence Builder）」
         const sentences = [
           ['She', 'goes', 'jogging', 'every', 'day.'],
           ['He', 'listens', 'to', 'music', 'at', 'night.'],
@@ -520,9 +508,8 @@
         lvQueue = shuffle(sentences).map(tokens => ({ kind: 'build', tokens }));
         renderBuildLevel();
       } else if (id === 3) {
-        // Lv.3 盲聽找字（不印出目標單字，改由美式發音播兩遍）
         lvQueue = shuffle(PHONICS_WORDS).slice(0, 5).map(w => ({
-          kind: 'mcq', art: '🔍', prompt: '盲聽兩遍，找出你聽到的單字：',
+          kind: 'mcq', art: '🔍', prompt: '聽單字（播 1 遍），找出你聽到的單字：',
           speak: w, answerText: w,
           opts: buildMcqOptions(w, PHONICS_WORDS, x => x, x => x, 4)
         }));
@@ -530,7 +517,7 @@
       } else if (id === 4) {
         const pool = ['coin','oil','point','soil','boy','joy','soybeans','toy'];
         lvQueue = shuffle(pool).slice(0, 5).map(w => ({
-          kind: 'mcq', art: '🪙', prompt: '盲聽 oi / oy 發音（播兩遍）：',
+          kind: 'mcq', art: '🪙', prompt: '聽 oi / oy 發音（播 1 遍）：',
           speak: w, answerText: w,
           opts: buildMcqOptions(w, pool, x => x, x => x, 4)
         }));
@@ -540,6 +527,7 @@
         lvQueue = shuffle(pool).slice(0, 5).map(w => ({ kind: 'spell', art: '☁️', word: w }));
         renderSpellLevel();
       } else if (id === 6) {
+        // 關卡 6：純文法，不自動播音
         const bank = [
           { sub: 'He', base: 'go jogging', ans: 'goes jogging', wrong: 'go jogging' },
           { sub: 'She', base: 'listen to music', ans: 'listens to music', wrong: 'listen to music' },
@@ -549,45 +537,48 @@
         ];
         lvQueue = shuffle(bank).map(b => ({
           kind: 'mcq', art: '🧩', prompt: `${b.sub} + (${b.base}) →`,
-          speak: `${b.sub} ${b.ans}.`, answerText: b.ans,
+          speak: '', answerText: b.ans,
           opts: shuffle([{ label: b.ans, ok: true }, { label: b.wrong, ok: false }])
         }));
         renderMcqLevel();
       } else if (id === 7) {
         lvQueue = shuffle(ROUTINE_ACTS).slice(0, 5).map(r => ({
-          kind: 'mcq', art: r.emoji, prompt: `聽句子選時間（播兩遍）：`,
+          kind: 'mcq', art: r.emoji, prompt: '聽句子選時間（播 1 遍）：',
           speak: `She ${r.third} at ${r.time}.`, answerText: r.time,
           opts: buildMcqOptions(r, ROUTINE_ACTS, x => x.time, x => x.time, 4)
         }));
         renderMcqLevel();
       } else if (id === 8) {
+        // 關卡 8：前句播音（1 遍），不顯示前句文字，只給問句讓學生回答
         const bank = [
-          { art: '🚲', text: 'Tom rides a bike in his free time.', q: 'What does Tom do?', ans: 'ride a bike', opts: ['ride a bike', 'go to bed', 'take a shower'] },
-          { art: '🏫', text: 'Amy goes to school at 7:30 a.m.', q: 'When does Amy go to school?', ans: 'at 7:30 a.m.', opts: ['at 7:30 a.m.', 'at 9:30 p.m.', 'by bus'] },
-          { art: '🚌', text: 'I go to school by bus.', q: 'How do I go to school?', ans: 'by bus', opts: ['by bus', 'from Taiwan', 'at 6:30 a.m.'] }
+          { art: '🚲', audio: 'Tom rides a bike in his free time.', question: 'What does Tom do in his free time?', ans: 'ride a bike', opts: ['ride a bike', 'go to bed', 'take a shower'] },
+          { art: '🏫', audio: 'Amy goes to school at 7:30 a.m.', question: 'When does Amy go to school?', ans: 'at 7:30 a.m.', opts: ['at 7:30 a.m.', 'at 9:30 p.m.', 'by bus'] },
+          { art: '🚌', audio: 'I go to school by bus.', question: 'How does the speaker go to school?', ans: 'by bus', opts: ['by bus', 'from Taiwan', 'at 6:30 a.m.'] }
         ];
         lvQueue = shuffle(bank).map(b => ({
-          kind: 'mcq', art: b.art, prompt: `${b.text} — ${b.q}`,
-          speak: b.text, answerText: b.ans,
+          kind: 'mcq', art: b.art, prompt: b.question,
+          speak: b.audio, answerText: b.ans,
           opts: shuffle(b.opts).map(o => ({ label: o, ok: o === b.ans }))
         }));
         renderMcqLevel();
       } else if (id === 9) {
+        // 關卡 9：補上主詞的完整句型聽寫
         const bank = [
-          { say: 'I am from Taiwan.', ans: 'from' },
-          { say: 'I go to school by bus.', ans: 'by' },
-          { say: 'I get up at six thirty.', ans: 'at' }
+          { say: 'I am from Taiwan.', frame: 'I am ____ Taiwan.', ans: 'from' },
+          { say: 'I go to school by bus.', frame: 'I go to school ____ bus.', ans: 'by' },
+          { say: 'I get up at six thirty.', frame: 'I get up ____ six thirty.', ans: 'at' }
         ];
-        lvQueue = shuffle(bank).map(b => ({ kind: 'spell', art: '🚌', word: b.ans, say: b.say }));
+        lvQueue = shuffle(bank).map(b => ({ kind: 'spell', art: '🚌', frame: b.frame, word: b.ans, say: b.say }));
         renderSpellLevel();
       } else {
+        // 關卡 10：雙人對戰，不自動播音
         const bank = [
           { q: 'What do you do in your free time?', ans: 'I ride a bike.', opts: ['I ride a bike.', 'I am 10.'] },
           { q: 'Where are you from?', ans: 'I am from Taiwan.', opts: ['I am from Taiwan.', 'At 7:30.'] },
           { q: 'How do you go to school?', ans: 'By bus.', opts: ['By bus.', 'Yes, I do.'] }
         ];
         lvQueue = shuffle(bank).map(b => ({
-          kind: 'mcq', art: '⚔️', prompt: b.q, speak: b.q, answerText: b.ans,
+          kind: 'mcq', art: '⚔️', prompt: b.q, speak: '', answerText: b.ans,
           opts: shuffle(b.opts).map(o => ({ label: o, ok: o === b.ans }))
         }));
         renderMcqLevel();
@@ -598,22 +589,17 @@
       answeredThisQ = false;
       builderPicked = [];
       const q = lvQueue[lvIdx];
-      const bank = shuffle(q.tokens.map((t, i) => ({ id: i, text: t })));
-      window._buildBank = bank;
+      window._buildBank = shuffle(q.tokens.map((t, i) => ({ id: i, text: t })));
       drawBuildUi(q.tokens.join(' '));
     }
     function drawBuildUi(targetSentence) {
-      const q = lvQueue[lvIdx];
       const pickedHtml = builderPicked.map((item, idx) => `<button onclick="removeBuildToken(${idx}, '${targetSentence.replace(/'/g, '')}')" class="px-3 py-1.5 rounded-xl bg-emerald-600 text-white font-bold text-sm">${item.text}</button>`).join('');
       const bankHtml = window._buildBank.map((item, idx) => {
         const used = builderPicked.some(p => p.id === item.id);
         return `<button ${used ? 'disabled' : ''} onclick="addBuildToken(${idx}, '${targetSentence.replace(/'/g, '')}')" class="px-3 py-2 rounded-xl border-2 font-bold text-sm ${used ? 'opacity-30' : 'border-emerald-200 hover:bg-emerald-50'}">${item.text}</button>`;
       }).join('');
       document.getElementById('levelStage').innerHTML = `
-        <div class="flex items-center justify-between">
-          <div class="flex items-center gap-3"><span class="text-4xl">🧱</span><h3 class="text-lg font-black">重組句子第 ${lvIdx + 1} / ${lvQueue.length} 題</h3></div>
-          <button onclick="speakAmericanTwice('${targetSentence.replace(/'/g, '')}', 0.86)" class="px-3 py-1.5 rounded-xl bg-sky-100 text-sky-900 text-xs font-bold">🔊 聽兩遍</button>
-        </div>
+        <div class="flex items-center gap-3"><span class="text-4xl">🧱</span><h3 class="text-lg font-black">重組句子第 ${lvIdx + 1} / ${lvQueue.length} 題</h3></div>
         <div class="min-h-[54px] p-3 rounded-2xl bg-slate-50 border-2 border-dashed border-emerald-300 flex flex-wrap gap-2">${pickedHtml || '<span class="text-slate-400 text-sm">點下方單字卡排成正確句子</span>'}</div>
         <div class="flex flex-wrap gap-2">${bankHtml}</div>
         <div class="flex gap-2">
@@ -635,21 +621,22 @@
       fb.classList.remove('hidden');
       fb.className = ok ? 'p-3 rounded-xl bg-emerald-50 text-emerald-800 text-sm font-bold' : 'p-3 rounded-xl bg-rose-50 text-rose-800 text-sm font-bold';
       fb.textContent = ok ? `✅ 句子正確！` : `❌ 正確句子是：「${targetSentence}」`;
-      speakAmericanTwice(targetSentence, 0.88);
-      setTimeout(() => { lvIdx++; if (lvIdx < lvQueue.length) renderBuildLevel(); else finishMultiLevel(2, lvCorrect * 5); }, 1500);
+      setTimeout(() => { lvIdx++; if (lvIdx < lvQueue.length) renderBuildLevel(); else finishMultiLevel(2, lvCorrect * 5); }, 1400);
     }
 
     function renderMcqLevel() {
       answeredThisQ = false;
       const q = lvQueue[lvIdx];
-      speakAmericanTwice(q.speak, 0.84);
+      if (q.speak) speakAmericanOnce(q.speak, 0.88);
+      const audioBtns = q.speak ? `
+        <div class="flex gap-1.5">
+          <button onclick="speakAmericanOnce('${q.speak.replace(/'/g, '')}', 0.88)" class="px-3 py-1.5 rounded-xl bg-sky-100 text-sky-900 text-xs font-bold">🔊 再聽一遍</button>
+          <button onclick="speakAmericanOnce('${q.speak.replace(/'/g, '')}', 0.74)" class="px-3 py-1.5 rounded-xl bg-amber-100 text-amber-950 text-xs font-bold">🐢 慢速一遍</button>
+        </div>` : '';
       document.getElementById('levelStage').innerHTML = `
         <div class="flex items-center justify-between gap-2">
           <div class="flex items-center gap-3"><span class="text-4xl">${q.art}</span><h3 class="text-lg font-black">第 ${lvIdx + 1} / ${lvQueue.length} 題</h3></div>
-          <div class="flex gap-1.5">
-            <button onclick="speakAmericanTwice('${q.speak.replace(/'/g, '')}', 0.84)" class="px-3 py-1.5 rounded-xl bg-sky-100 text-sky-900 text-xs font-bold">🔊 再聽兩遍</button>
-            <button onclick="speakAmericanTwice('${q.speak.replace(/'/g, '')}', 0.72)" class="px-3 py-1.5 rounded-xl bg-amber-100 text-amber-950 text-xs font-bold">🐢 慢速兩遍</button>
-          </div>
+          ${audioBtns}
         </div>
         <p class="font-bold text-slate-900">${q.prompt}</p>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -673,12 +660,13 @@
     function renderSpellLevel() {
       answeredThisQ = false;
       const q = lvQueue[lvIdx];
-      speakAmericanTwice(q.say || q.word, 0.82);
+      speakAmericanOnce(q.say || q.word, 0.84);
       document.getElementById('levelStage').innerHTML = `
         <div class="flex items-center justify-between gap-2">
-          <div class="flex items-center gap-3"><span class="text-4xl">${q.art}</span><h3 class="text-lg font-black">盲聽拼字第 ${lvIdx + 1} / ${lvQueue.length} 題</h3></div>
-          <button onclick="speakAmericanTwice('${(q.say || q.word).replace(/'/g, '')}', 0.78)" class="px-3 py-1.5 rounded-xl bg-sky-100 text-sky-900 text-xs font-bold">🔊 再聽兩遍</button>
+          <div class="flex items-center gap-3"><span class="text-4xl">${q.art}</span><h3 class="text-lg font-black">聽寫第 ${lvIdx + 1} / ${lvQueue.length} 題</h3></div>
+          <button onclick="speakAmericanOnce('${(q.say || q.word).replace(/'/g, '')}', 0.8)" class="px-3 py-1.5 rounded-xl bg-sky-100 text-sky-900 text-xs font-bold">🔊 再聽一遍</button>
         </div>
+        ${q.frame ? `<p class="font-bold text-slate-900 text-lg">${q.frame}</p>` : ''}
         <div class="flex gap-2">
           <input id="lvSpellInp" type="text" placeholder="Type answer" class="border rounded-xl px-3 py-2 flex-1" />
           <button onclick="answerSpell('${q.word}')" class="px-4 py-2 rounded-xl bg-emerald-600 text-white font-bold">送出</button>
@@ -738,7 +726,7 @@
       runner.lane = 1; runner.x = 480; runner.y = 0; runner.vy = 0; runner.jumping = false; runner.sliding = false;
       runner.running = true; runner.timeLeft = 30; runner.score = 0; runner.entities = []; runner.spawnAcc = 0; runner.lastTs = performance.now();
       runner.target = PHONICS_WORDS[Math.floor(Math.random() * PHONICS_WORDS.length)];
-      speakAmericanTwice(runner.target, 0.86);
+      speakAmericanOnce(runner.target, 0.88);
       if (runner.rafId) cancelAnimationFrame(runner.rafId);
       runner.rafId = requestAnimationFrame(subwayLoop);
     }
@@ -766,7 +754,7 @@
             ent.hit = true;
             if (ent.kind === 'train' && runner.y < 38) runner.score = Math.max(0, runner.score - 5);
             else if (ent.kind === 'word' && ent.word === runner.target) {
-              runner.score += 10; runner.target = PHONICS_WORDS[Math.floor(Math.random() * PHONICS_WORDS.length)]; speakAmericanTwice(runner.target, 0.86);
+              runner.score += 10; runner.target = PHONICS_WORDS[Math.floor(Math.random() * PHONICS_WORDS.length)]; speakAmericanOnce(runner.target, 0.88);
             }
           }
           if (ent.z > 1.15) runner.entities.splice(i, 1);
@@ -816,15 +804,15 @@
         { qNo: 3, art: '⏰', q: 'What time do you get up?', guide: 'I get up at ____.', hint: 'a.m.' },
         { qNo: 4, art: actR4.emoji, q: `What time do you ${actR4.label}?`, guide: `I ${actR4.label} at ${actR4.time}.`, hint: 'at' },
         { qNo: 5, art: `${gender === 'boy' ? '👦' : '👧'} ${actR5.emoji}`, q: `What time does ${pro} ${actR5.label.replace('my ', pos + ' ')}?`, guide: `${pro[0].toUpperCase() + pro.slice(1)} ${actR5.third} at ${actR5.time}.`, hint: 'at' },
-        ...p5.map((w, i) => ({ qNo: 6 + i, art: '🔊', q: '盲聽兩遍並覆讀單字：', guide: 'Pick & repeat aloud.', speak: w, choices: shuffle([w, ...shuffle(PHONICS_WORDS.filter(x => x !== w)).slice(0, 3)]), hint: w }))
+        ...p5.map((w, i) => ({ qNo: 6 + i, art: '🔊', q: '聽單字（播 1 遍）並覆讀：', guide: 'Pick & repeat aloud.', speak: w, choices: shuffle([w, ...shuffle(PHONICS_WORDS.filter(x => x !== w)).slice(0, 3)]), hint: w }))
       ];
     }
     function stopRecognizer() { if (activeRecognizer) { try { activeRecognizer.stop(); } catch (e) {} activeRecognizer = null; } isRecording = false; }
     function startOralExam() { stopRecognizer(); oralQuestions = buildOralQuestions(); oralIndex = 0; oralAnswers = []; pendingReview = null; renderOralQuestion(); }
     function renderOralQuestion() {
       const q = oralQuestions[oralIndex];
-      if (q.speak) speakAmericanTwice(q.speak, 0.84);
-      const choicesHtml = q.choices ? `<div class="mb-3 space-y-2"><button onclick="speakAmericanTwice('${q.speak}', 0.84)" class="px-4 py-1.5 rounded-xl bg-sky-100 text-sky-900 font-bold text-sm">🔊 聽兩遍</button><div class="flex flex-wrap justify-center gap-2">${q.choices.map(c => `<button onclick="document.getElementById('oralTextInput').value='${c}'" class="px-3 py-1.5 rounded-xl border-2 border-amber-300 font-bold text-sm">${c}</button>`).join('')}</div></div>` : '';
+      if (q.speak) speakAmericanOnce(q.speak, 0.88);
+      const choicesHtml = q.choices ? `<div class="mb-3 space-y-2"><button onclick="speakAmericanOnce('${q.speak}', 0.88)" class="px-4 py-1.5 rounded-xl bg-sky-100 text-sky-900 font-bold text-sm">🔊 聽一遍</button><div class="flex flex-wrap justify-center gap-2">${q.choices.map(c => `<button onclick="document.getElementById('oralTextInput').value='${c}'" class="px-3 py-1.5 rounded-xl border-2 border-amber-300 font-bold text-sm">${c}</button>`).join('')}</div></div>` : '';
       document.getElementById('oralStage').innerHTML = `<div class="text-xs font-bold text-emerald-700 mb-1">Q${oralIndex + 1} / 10</div><div class="text-5xl mb-2">${q.art}</div><h3 class="text-xl font-black mb-1">${q.q}</h3><p class="text-sm text-slate-500 mb-3">${q.guide}</p>${choicesHtml}<div id="recStatusBanner" class="hidden my-2 inline-flex items-center gap-2 px-3 py-1 rounded-full bg-rose-50 text-rose-700 text-xs font-bold"><span class="w-2 h-2 rounded-full bg-rose-600 rec-dot"></span>Recording...</div><div class="flex flex-wrap justify-center gap-2 max-w-xl mx-auto"><button onclick="toggleSpeechRecording()" class="px-4 py-2 rounded-xl bg-rose-600 text-white font-bold">🎙️ Record</button><input id="oralTextInput" type="text" placeholder="Speak or type" class="border rounded-xl px-3 py-2 flex-1" /><button onclick="evaluateOralReview()" class="px-4 py-2 rounded-xl bg-emerald-600 text-white font-bold">Score</button></div><div id="oralReviewPanel" class="hidden mt-4 p-4 rounded-xl bg-slate-50 border max-w-xl mx-auto text-left space-y-2"><div id="reviewScoreBadge" class="font-black text-emerald-700"></div><div id="reviewTranscript" class="text-sm"></div><div class="flex gap-2 justify-end"><button onclick="renderOralQuestion()" class="px-3 py-1.5 rounded-xl bg-amber-100 text-amber-900 font-bold text-xs">Retry</button><button onclick="confirmOralNext()" class="px-4 py-1.5 rounded-xl bg-sky-600 text-white font-bold text-xs">${oralIndex + 1 < 10 ? 'Next →' : 'Finish'}</button></div></div>`;
     }
     function toggleSpeechRecording() {
