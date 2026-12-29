@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>五年級英語運動場｜Here we go 7 &amp; 期末口試</title>
+  <title>五年級英語運動場｜Grade 5 English Stadium</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
     body {
@@ -67,16 +67,16 @@
       <div class="flex items-center gap-3">
         <span class="text-3xl">🏟️</span>
         <div>
-          <h1 class="font-black text-lg tracking-wide">五年級英語運動場｜Here we go 7 &amp; 期末口試</h1>
-          <p class="text-xs text-emerald-100">跑道闖關・賺金幣換活動券・解鎖地鐵跑酷單字衝刺</p>
+          <h1 class="font-black text-lg tracking-wide">五年級英語運動場 · Grade 5 English Stadium</h1>
+          <p class="text-xs text-emerald-100">跑道闖關賺金幣 · 換活動券 · 解鎖地鐵跑酷 / Track Games, Ticket Shop &amp; Subway Run</p>
         </div>
       </div>
       <div class="flex flex-wrap items-center gap-2 text-sm">
         <span id="coinBadge" class="hidden px-3 py-1 rounded-full bg-amber-300 text-slate-900 font-black">🪙 0</span>
-        <span id="ticketBadge" class="hidden px-3 py-1 rounded-full bg-lime-200 text-emerald-950 font-black">🎟️ 0 券</span>
-        <span id="gameScoreBadge" class="hidden px-3 py-1 rounded-full bg-white/15 text-white font-bold">總分：0</span>
-        <span id="studentBadge" class="px-3 py-1 rounded-full bg-white/20 text-white font-semibold">未登入</span>
-        <button onclick="openTeacherModal()" class="px-3 py-1.5 rounded-xl bg-amber-400 text-slate-950 font-extrabold btn-pop">教師後台</button>
+        <span id="ticketBadge" class="hidden px-3 py-1 rounded-full bg-lime-200 text-emerald-950 font-black">🎟️ 0</span>
+        <span id="gameScoreBadge" class="hidden px-3 py-1 rounded-full bg-white/15 text-white font-bold">Total: 0</span>
+        <span id="studentBadge" class="px-3 py-1 rounded-full bg-white/20 text-white font-semibold">Guest / 未登入</span>
+        <button onclick="openTeacherModal()" class="px-3 py-1.5 rounded-xl bg-amber-400 text-slate-950 font-extrabold btn-pop">教師後台 · Teacher</button>
       </div>
     </div>
   </header>
@@ -84,67 +84,83 @@
   <main class="max-w-6xl mx-auto px-4 py-6 space-y-6">
     <!-- 登入卡：只需班級＋座號 -->
     <section id="loginCard" class="track-card p-6 max-w-md mx-auto">
-      <h2 class="text-xl font-black text-emerald-900 mb-1">🏃 選手檢錄報到</h2>
-      <p class="text-sm text-slate-600 mb-4">只要輸入<b>班級</b>與<b>座號</b>即可進入。若老師已將指考成績填入 <b>U 欄</b>，重登後會自動解鎖關卡 10。</p>
+      <h2 class="text-xl font-black text-emerald-900 mb-1">🏃 選手檢錄 · Player Check-in</h2>
+      <p class="text-sm text-slate-600 mb-4">
+        只需輸入<b>班級</b>與<b>座號</b>即可進入（Class &amp; Seat No. only）。老師在 U 欄填入成績後重登，即可解鎖關卡 10。
+      </p>
       <div class="grid grid-cols-2 gap-3 mb-4">
-        <input id="inpClass" type="text" placeholder="班級（如 501）" class="border rounded-xl px-3 py-2.5 text-base" />
-        <input id="inpSeat" type="number" min="1" max="60" placeholder="座號（如 5）" class="border rounded-xl px-3 py-2.5 text-base" />
+        <input id="inpClass" type="text" placeholder="班級 Class (e.g. 501)" class="border rounded-xl px-3 py-2.5 text-base" />
+        <input id="inpSeat" type="number" min="1" max="60" placeholder="座號 Seat (e.g. 5)" class="border rounded-xl px-3 py-2.5 text-base" />
       </div>
-      <button onclick="loginStudent()" class="w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-black text-base btn-pop">站上起跑線</button>
+      <button onclick="loginStudent()" class="w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-black text-base btn-pop">
+        站上起跑線 · Start
+      </button>
     </section>
 
     <!-- 主控台 -->
     <section id="lobbyView" class="hidden space-y-6">
-      <!-- 上排大區：期末口說認證入口 -->
+      <!-- 上排大區：10 題期末口說認證入口 -->
       <div class="oral-hero rounded-3xl p-6 text-white flex flex-col lg:flex-row items-start lg:items-center justify-between gap-4">
         <div class="flex items-center gap-4">
           <div class="text-5xl bg-white/15 rounded-2xl p-3.5">🎤</div>
           <div>
-            <div class="inline-block px-2.5 py-0.5 rounded-full bg-yellow-300 text-slate-950 text-xs font-black mb-1">必考認證・解鎖關卡 10</div>
-            <h2 class="text-2xl font-black">20 題期末口說認證</h2>
+            <div class="inline-block px-2.5 py-0.5 rounded-full bg-yellow-300 text-slate-950 text-xs font-black mb-1">
+              必考認證 · Oral Exam (10 Qs, Pass ≥ 60)
+            </div>
+            <h2 class="text-2xl font-black">期末口說認證 · Final Oral Exam</h2>
             <p class="text-sm text-amber-50 mt-0.5">
-              目前 U 欄成績：<b id="heroOralScore">尚未認證</b> ｜ 
-              <span id="heroUnlockStatus">🔒 達 60 分解鎖雙人對戰</span>
+              U 欄成績 Score: <b id="heroOralScore">未認證 / None</b> ｜ 
+              <span id="heroUnlockStatus">🔒 達 60 分解鎖關卡 10 (60+ unlocks Lv.10)</span>
             </p>
           </div>
         </div>
         <div class="flex flex-wrap items-center gap-2.5 w-full lg:w-auto justify-end">
-          <button onclick="retryPendingSync()" class="px-3.5 py-2.5 rounded-xl bg-white/20 hover:bg-white/30 text-white text-sm font-bold btn-pop">補送待同步</button>
-          <button onclick="openOralSection()" class="px-6 py-3 rounded-2xl bg-yellow-300 hover:bg-yellow-200 text-slate-950 text-base font-black btn-pop">立即開始口說 →</button>
+          <button onclick="retryPendingSync()" class="px-3.5 py-2.5 rounded-xl bg-white/20 hover:bg-white/30 text-white text-sm font-bold btn-pop">
+            補送 · Sync
+          </button>
+          <button onclick="openOralSection()" class="px-6 py-3 rounded-2xl bg-yellow-300 hover:bg-yellow-200 text-slate-950 text-base font-black btn-pop">
+            開始口說 · Start Oral →
+          </button>
         </div>
       </div>
 
       <!-- 運動場數據列 -->
       <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
         <div class="track-card p-4">
-          <div class="text-xs text-slate-500">關卡累積總分</div>
+          <div class="text-xs text-slate-500">關卡總分 · Game Total</div>
           <div id="gameTotalScoreDisplay" class="text-2xl font-black text-sky-700">0 分</div>
-          <div id="gameSyncStatus" class="text-[11px] text-sky-700 mt-1">雲端同步</div>
+          <div id="gameSyncStatus" class="text-[11px] text-sky-700 mt-1">雲端同步 · Synced</div>
         </div>
         <div class="track-card p-4">
-          <div class="text-xs text-slate-500">運動金幣</div>
+          <div class="text-xs text-slate-500">運動金幣 · Coins</div>
           <div id="coinDisplay" class="text-2xl font-black text-amber-600">0 🪙</div>
-          <div id="syncStatus" class="text-[11px] text-slate-500 mt-1">待測驗</div>
+          <div id="syncStatus" class="text-[11px] text-slate-500 mt-1">待測驗 · Ready</div>
         </div>
         <div class="track-card p-4">
-          <div class="text-xs text-slate-500">活動券蒐集</div>
-          <div id="ticketDisplay" class="text-2xl font-black text-lime-700">0 / 5 種</div>
-          <div class="text-[11px] text-slate-500 mt-1">集滿可換跑酷入場券</div>
+          <div class="text-xs text-slate-500">活動券 · Activity Tickets</div>
+          <div id="ticketDisplay" class="text-2xl font-black text-lime-700">0 / 5</div>
+          <div class="text-[11px] text-slate-500 mt-1">集滿 5 種換跑酷券 · 5 types = 1 Pass</div>
         </div>
         <div class="track-card p-4 flex flex-col justify-between">
           <div>
-            <div class="text-xs text-slate-500">選手身分</div>
+            <div class="text-xs text-slate-500">選手 · Player</div>
             <div id="lobbyStudentText" class="text-sm font-black text-emerald-900 mt-0.5">-</div>
           </div>
-          <button onclick="logoutStudent()" class="text-xs text-slate-500 underline self-end mt-2">切換選手</button>
+          <button onclick="logoutStudent()" class="text-xs text-slate-500 underline self-end mt-2">切換 · Switch</button>
         </div>
       </div>
 
       <!-- 分頁籤 -->
       <div class="flex flex-wrap gap-2">
-        <button onclick="switchTab('levels')" class="px-4 py-2.5 rounded-xl bg-emerald-700 text-white font-bold btn-pop">🏟️ 10 道跑道關卡（1-9 已開）</button>
-        <button onclick="switchTab('shop')" class="px-4 py-2.5 rounded-xl bg-amber-400 text-slate-950 font-extrabold btn-pop">🎟️ 活動券商店</button>
-        <button onclick="switchTab('subway')" class="px-4 py-2.5 rounded-xl bg-sky-600 text-white font-bold btn-pop">🚇 地鐵跑酷額外關卡</button>
+        <button onclick="switchTab('levels')" class="px-4 py-2.5 rounded-xl bg-emerald-700 text-white font-bold btn-pop">
+          🏟️ 10 道關卡 · Levels
+        </button>
+        <button onclick="switchTab('shop')" class="px-4 py-2.5 rounded-xl bg-amber-400 text-slate-950 font-extrabold btn-pop">
+          🎟️ 活動券商店 · Ticket Shop
+        </button>
+        <button onclick="switchTab('subway')" class="px-4 py-2.5 rounded-xl bg-sky-600 text-white font-bold btn-pop">
+          🚇 地鐵跑酷 · Subway Run
+        </button>
       </div>
 
       <!-- 分頁 1：10 道跑道關卡 -->
@@ -157,10 +173,14 @@
       <div id="viewShop" class="hidden track-card p-6 space-y-4">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div>
-            <h2 class="text-xl font-black text-emerald-900">🎟️ Free Time 活動券補給站</h2>
-            <p class="text-sm text-slate-600">用金幣購買不同 Free Time 活動券；蒐集 <b>5 種不同活動券</b>即可兌換 1 張《Subway Surfers》入場券！</p>
+            <h2 class="text-xl font-black text-emerald-900">🎟️ 活動券商店 · Free Time Ticket Shop</h2>
+            <p class="text-sm text-slate-600">
+              用金幣買活動券；蒐集 <b>5 種不同券</b>可兌換 1 張跑酷入場券。(Buy tickets with coins; collect <b>5 different types</b> for 1 Subway Pass.)
+            </p>
           </div>
-          <button onclick="exchangeSubwayPass()" class="px-4 py-2.5 rounded-xl bg-rose-600 text-white font-black btn-pop">🚇 兌換跑酷入場券（需 5 種券）</button>
+          <button onclick="exchangeSubwayPass()" class="px-4 py-2.5 rounded-xl bg-rose-600 text-white font-black btn-pop">
+            🚇 兌換入場券 · Redeem Pass
+          </button>
         </div>
         <div id="ticketShopGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3"></div>
       </div>
@@ -169,18 +189,22 @@
       <div id="viewSubway" class="hidden track-card p-6 space-y-4">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div>
-            <h2 class="text-xl font-black text-sky-900">🚇 《Subway Surfers》單字衝刺關卡</h2>
-            <p class="text-sm text-slate-600">在指定時間內切換 3 條跑道（<code>←</code> / <code>→</code> 或點選按鈕），衝向指定的英文單字！</p>
+            <h2 class="text-xl font-black text-sky-900">🚇 地鐵跑酷 · Subway Word Run</h2>
+            <p class="text-sm text-slate-600">
+              按 <code>←</code> / <code>→</code> 或下方按鈕換跑道，衝向目標單字！(Use ← / → or buttons to switch lanes and hit the target word.)
+            </p>
           </div>
           <div class="flex items-center gap-3">
             <span id="subwayTimer" class="px-3 py-1.5 rounded-xl bg-rose-100 text-rose-800 font-black">⏱️ 30s</span>
-            <span id="subwayScore" class="px-3 py-1.5 rounded-xl bg-sky-100 text-sky-900 font-black">得分：0</span>
-            <button onclick="startSubwayRun()" class="px-4 py-2 rounded-xl bg-sky-600 text-white font-black btn-pop">使用入場券開跑</button>
+            <span id="subwayScore" class="px-3 py-1.5 rounded-xl bg-sky-100 text-sky-900 font-black">Score: 0</span>
+            <button onclick="startSubwayRun()" class="px-4 py-2 rounded-xl bg-sky-600 text-white font-black btn-pop">
+              開跑 · Start Run
+            </button>
           </div>
         </div>
         <div class="p-3 rounded-xl bg-amber-50 border border-amber-200 flex flex-wrap items-center justify-between gap-2">
-          <div class="font-bold text-amber-950">🎯 目標單字：<span id="subwayTargetWord" class="text-xl font-black text-rose-600">按「使用入場券開跑」</span></div>
-          <button onclick="speakCurrentSubwayTarget()" class="px-3 py-1 rounded-lg bg-amber-200 text-amber-950 text-xs font-bold">🔊 聽目標單字</button>
+          <div class="font-bold text-amber-950">🎯 Target Word: <span id="subwayTargetWord" class="text-xl font-black text-rose-600">Press Start Run</span></div>
+          <button onclick="speakCurrentSubwayTarget()" class="px-3 py-1 rounded-lg bg-amber-200 text-amber-950 text-xs font-bold">🔊 Listen</button>
         </div>
         <div class="relative runner-lane rounded-2xl h-72 border-4 border-slate-800 overflow-hidden grid grid-cols-3">
           <div class="border-r border-dashed border-amber-300/60 relative" id="lane0"></div>
@@ -189,25 +213,25 @@
           <div id="runnerAvatar" class="absolute bottom-3 left-[16.6%] -translate-x-1/2 text-4xl transition-all duration-150 select-none">🏃</div>
         </div>
         <div class="grid grid-cols-2 gap-3">
-          <button onclick="moveRunner(-1)" class="py-3 rounded-xl bg-slate-800 text-white font-black btn-pop">⬅️ 左切跑道</button>
-          <button onclick="moveRunner(1)" class="py-3 rounded-xl bg-slate-800 text-white font-black btn-pop">右切跑道 ➡️</button>
+          <button onclick="moveRunner(-1)" class="py-3 rounded-xl bg-slate-800 text-white font-black btn-pop">⬅️ Left / 左切</button>
+          <button onclick="moveRunner(1)" class="py-3 rounded-xl bg-slate-800 text-white font-black btn-pop">Right / 右切 ➡️</button>
         </div>
       </div>
 
-      <!-- 口說認證區（點上方大卡展開） -->
+      <!-- 口說認證區（10 題） -->
       <div id="viewOral" class="hidden track-card p-6 space-y-5">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div>
-            <h2 class="text-xl font-black text-emerald-900">🎤 20 題口說認證（滿分 100，60 分以上通過解鎖關卡 10）</h2>
-            <p class="text-sm text-slate-600">若老師在現場用課本口試並填入 U 欄，請直接登出再重登即可解鎖關卡 10。</p>
+            <h2 class="text-xl font-black text-emerald-900">🎤 10 題口說認證 · 10-Question Oral Exam</h2>
+            <p class="text-sm text-slate-600">滿分 100（每題 10 分），60 分以上解鎖關卡 10。若現場考完由老師填 U 欄，重登即可解鎖。</p>
           </div>
           <div class="flex gap-2">
-            <button onclick="switchTab('levels')" class="px-3 py-1.5 rounded-xl bg-slate-200 text-slate-800 text-xs font-bold">回跑道關卡</button>
-            <button onclick="startOralExam()" class="px-4 py-2 rounded-xl bg-emerald-600 text-white font-bold btn-pop">開始 / 重新認證</button>
+            <button onclick="switchTab('levels')" class="px-3 py-1.5 rounded-xl bg-slate-200 text-slate-800 text-xs font-bold">回關卡 · Back</button>
+            <button onclick="startOralExam()" class="px-4 py-2 rounded-xl bg-emerald-600 text-white font-bold btn-pop">開始 · Start</button>
           </div>
         </div>
         <div id="oralStage" class="border-2 border-dashed border-emerald-200 rounded-2xl p-6 text-center text-slate-500">
-          按下「開始 / 重新認證」進入 20 題口說挑戰。
+          按「開始 · Start」進入 10 題口說測驗。
         </div>
       </div>
     </section>
@@ -217,31 +241,47 @@
   <div id="teacherModal" class="fixed inset-0 z-50 hidden bg-black/50 flex items-center justify-center p-4">
     <div class="bg-white rounded-2xl max-w-2xl w-full p-6 space-y-4 max-h-[90vh] overflow-y-auto">
       <div class="flex items-center justify-between">
-        <h3 class="text-lg font-extrabold">教師後台設定</h3>
+        <h3 class="text-lg font-extrabold">教師後台 · Teacher Admin</h3>
         <button onclick="closeTeacherModal()" class="text-slate-400 hover:text-slate-700 text-xl">✕</button>
       </div>
       <div id="teacherAuthBox" class="space-y-3">
-        <input id="teacherPin" type="password" placeholder="輸入教師密碼（預設 1234）" class="border rounded-xl px-3 py-2 w-full" />
-        <button onclick="unlockTeacher()" class="px-4 py-2 rounded-xl bg-slate-800 text-white font-bold">解鎖後台</button>
+        <input id="teacherPin" type="password" placeholder="密碼 PIN (default 1234)" class="border rounded-xl px-3 py-2 w-full" />
+        <button onclick="unlockTeacher()" class="px-4 py-2 rounded-xl bg-slate-800 text-white font-bold">解鎖 · Unlock</button>
       </div>
       <div id="teacherPanel" class="hidden space-y-4">
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
-            <label class="text-xs font-bold text-slate-600">GAS Web App 網址</label>
+            <label class="text-xs font-bold text-slate-600">GAS Web App URL</label>
             <input id="cfgGasUrl" type="text" class="border rounded-xl px-3 py-2 w-full text-xs" />
           </div>
           <div>
-            <label class="text-xs font-bold text-slate-600">BRIDGE_KEY &amp; 測驗標籤</label>
+            <label class="text-xs font-bold text-slate-600">BRIDGE_KEY &amp; Exam Tag</label>
             <div class="flex gap-2">
               <input id="cfgKey" type="text" class="border rounded-xl px-3 py-2 w-1/2 text-xs" />
               <input id="cfgExamTag" type="text" class="border rounded-xl px-3 py-2 w-1/2 text-xs" />
             </div>
           </div>
         </div>
+
+        <!-- 刪除指定學生遊戲成績 / 口試成績 -->
+        <div class="p-4 rounded-2xl bg-rose-50 border border-rose-200 space-y-3">
+          <div class="text-sm font-black text-rose-900">🗑️ 刪除學生試玩 / 測驗成績 (Delete Student Scores)</div>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+            <input id="delClass" type="text" placeholder="班級 (如 501)" class="border rounded-xl px-3 py-2 text-sm bg-white" />
+            <input id="delSeat" type="number" min="1" max="60" placeholder="座號 (如 5)" class="border rounded-xl px-3 py-2 text-sm bg-white" />
+            <button onclick="deleteStudentGameScore()" class="px-3 py-2 rounded-xl bg-amber-500 text-slate-950 font-black text-xs btn-pop">
+              刪遊戲成績 · Del Game
+            </button>
+            <button onclick="deleteStudentOralScore()" class="px-3 py-2 rounded-xl bg-rose-600 text-white font-black text-xs btn-pop">
+              刪口試成績 · Del Oral
+            </button>
+          </div>
+        </div>
+
         <div class="flex flex-wrap gap-2">
-          <button onclick="saveTeacherConfig()" class="px-4 py-2 rounded-xl bg-emerald-600 text-white font-bold text-sm">儲存設定</button>
+          <button onclick="saveTeacherConfig()" class="px-4 py-2 rounded-xl bg-emerald-600 text-white font-bold text-sm">儲存 · Save</button>
           <button onclick="exportRecordsCsv()" class="px-4 py-2 rounded-xl bg-sky-600 text-white font-bold text-sm">匯出 CSV</button>
-          <button onclick="clearLocalRecords()" class="px-4 py-2 rounded-xl bg-rose-100 text-rose-700 font-bold text-sm">清除本機紀錄</button>
+          <button onclick="clearLocalRecords()" class="px-4 py-2 rounded-xl bg-slate-200 text-slate-800 font-bold text-sm">清空本機紀錄</button>
         </div>
         <div id="teacherRecordsList" class="border rounded-xl divide-y max-h-64 overflow-y-auto text-sm"></div>
       </div>
@@ -267,34 +307,32 @@
       { id: 'jog', label: 'go jogging', third: 'goes jogging', emoji: '🏃', price: 20 },
       { id: 'music', label: 'listen to music', third: 'listens to music', emoji: '🎧', price: 20 },
       { id: 'baseball', label: 'play baseball', third: 'plays baseball', emoji: '⚾', price: 25 },
-      { id: 'basketball', label: 'play basketball', third: 'plays basketball', emoji: '🏀', price: 25 },
       { id: 'bike', label: 'ride a bike', third: 'rides a bike', emoji: '🚲', price: 20 },
       { id: 'study', label: 'study English', third: 'studies English', emoji: '📚', price: 25 },
-      { id: 'web', label: 'surf the Internet', third: 'surfs the Internet', emoji: '💻', price: 30 },
-      { id: 'tv', label: 'watch TV', third: 'watches TV', emoji: '📺', price: 20 }
+      { id: 'web', label: 'surf the Internet', third: 'surfs the Internet', emoji: '💻', price: 30 }
     ];
 
     const ROUTINE_ACTS = [
-      { label: 'get up', third: 'gets up', time: '6:30 a.m.', emoji: '⏰' },
-      { label: 'go to school', third: 'goes to school', time: '7:30 a.m.', emoji: '🏫' },
-      { label: 'have lunch', third: 'has lunch', time: '12:00 p.m.', emoji: '🍱' },
-      { label: 'go home', third: 'goes home', time: '4:30 p.m.', emoji: '🏠' },
-      { label: 'do homework', third: 'does his homework', time: '5:30 p.m.', emoji: '✏️' },
-      { label: 'take a shower', third: 'takes a shower', time: '8:00 p.m.', emoji: '🚿' },
-      { label: 'go to bed', third: 'goes to bed', time: '9:30 p.m.', emoji: '🛏️' }
+      { id: 'wakeup', label: 'get up', third: 'gets up', myObj: 'my bed', hisObj: 'his bed', time: '6:30 a.m.', emoji: '⏰' },
+      { id: 'school', label: 'go to school', third: 'goes to school', time: '7:30 a.m.', emoji: '🏫' },
+      { id: 'lunch', label: 'have lunch', third: 'has lunch', time: '12:00 p.m.', emoji: '🍱' },
+      { id: 'home', label: 'go home', third: 'goes home', time: '4:30 p.m.', emoji: '🏠' },
+      { id: 'hw', label: 'do my homework', third: 'does his homework', herThird: 'does her homework', time: '5:30 p.m.', emoji: '✏️' },
+      { id: 'shower', label: 'take a shower', third: 'takes a shower', time: '8:00 p.m.', emoji: '🚿' },
+      { id: 'bed', label: 'go to bed', third: 'goes to bed', time: '9:30 p.m.', emoji: '🛏️' }
     ];
 
     const LEVELS = [
-      { id: 1, title: '聽音選活動', skills: '🎧 聽力', art: '🎧', type: 'listen' },
-      { id: 2, title: '活動配對賽', skills: '🔗 配對', art: '🔗', type: 'match' },
-      { id: 3, title: '找字小偵探', skills: '🔍 找字', art: '🔍', type: 'find' },
-      { id: 4, title: 'oi/oy 聽辨', skills: '🔊 聽力', art: '🪙', type: 'phonics_listen' },
-      { id: 5, title: 'ou/ow 拼字', skills: '✍️ 拼寫', art: '☁️', type: 'spell' },
-      { id: 6, title: '三單文法配對', skills: '🧩 配對', art: '🧩', type: 'grammar_match' },
-      { id: 7, title: '作息找時間', skills: '⏰ 找字', art: '⏰', type: 'time_find' },
-      { id: 8, title: '圖文短文閱讀', skills: '📖 閱讀', art: '📖', type: 'story' },
-      { id: 9, title: 'U1-U2 聽寫', skills: '🚌 聽寫', art: '🚌', type: 'dictation' },
-      { id: 10, title: '雙人對戰決賽', skills: '⚔️ 口試解鎖', art: '⚔️', type: 'pvp' }
+      { id: 1, title: '聽音選活動 · Listen', skills: '🎧 聽力', art: '🎧' },
+      { id: 2, title: '活動配對 · Match', skills: '🔗 配對', art: '🔗' },
+      { id: 3, title: '找字偵探 · Word Hunt', skills: '🔍 找字', art: '🔍' },
+      { id: 4, title: 'oi/oy 聽辨 · Phonics', skills: '🪙 聽力', art: '🪙' },
+      { id: 5, title: 'ou/ow 拼字 · Spell', skills: '☁️ 拼寫', art: '☁️' },
+      { id: 6, title: '三單配對 · Grammar', skills: '🧩 配對', art: '🧩' },
+      { id: 7, title: '作息找時間 · Time', skills: '⏰ 找字', art: '⏰' },
+      { id: 8, title: '圖文閱讀 · Reading', skills: '📖 閱讀', art: '📖' },
+      { id: 9, title: 'U1-U2 聽寫 · Dictation', skills: '🚌 聽寫', art: '🚌' },
+      { id: 10, title: '雙人對戰 · Duel', skills: '⚔️ 口試解鎖', art: '⚔️' }
     ];
 
     let state = {
@@ -313,14 +351,23 @@
       config: { ...DEFAULT_CONFIG }
     };
 
+    function shuffle(arr) {
+      const a = [...arr];
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
     function loadState() {
       try {
-        const saved = JSON.parse(localStorage.getItem('g5_stadium_state_v2') || '{}');
+        const saved = JSON.parse(localStorage.getItem('g5_stadium_state_v3') || '{}');
         state = { ...state, ...saved, config: { ...DEFAULT_CONFIG, ...(saved.config || {}) } };
       } catch (e) {}
     }
     function saveState() {
-      localStorage.setItem('g5_stadium_state_v2', JSON.stringify(state));
+      localStorage.setItem('g5_stadium_state_v3', JSON.stringify(state));
     }
 
     function speakText(text) {
@@ -328,19 +375,19 @@
       window.speechSynthesis.cancel();
       const u = new SpeechSynthesisUtterance(String(text || '').replace(/'/g, ''));
       u.lang = 'en-US';
-      u.rate = 0.92;
+      u.rate = 0.9;
       window.speechSynthesis.speak(u);
     }
 
-    function getStudentKey(s) {
-      return `${s.cls}_${s.seat}`;
+    function getStudentKey(cls, seat) {
+      return `${String(cls).trim()}_${Number(seat)}`;
     }
 
     function persistCurrentStudentProfile() {
       if (!state.student) return;
       const total = Object.values(state.gameScores || {}).reduce((a, b) => a + Number(b || 0), 0);
       state.gameTotalScore = total;
-      state.studentProfiles[getStudentKey(state.student)] = {
+      state.studentProfiles[getStudentKey(state.student.cls, state.student.seat)] = {
         name: state.student.name,
         oralScore: state.oralScore,
         oralUnlocked: state.oralUnlocked,
@@ -357,9 +404,9 @@
     async function loginStudent() {
       const cls = document.getElementById('inpClass').value.trim();
       const seat = Number(document.getElementById('inpSeat').value);
-      if (!cls || !seat) return alert('請輸入班級與座號！');
+      if (!cls || !seat) return alert('請輸入班級與座號 / Enter class & seat number!');
 
-      const prof = state.studentProfiles[`${cls}_${seat}`];
+      const prof = state.studentProfiles[getStudentKey(cls, seat)];
       state.student = { cls, seat, name: (prof && prof.name) || `${seat}號` };
 
       if (prof) {
@@ -430,7 +477,7 @@
       saveState();
       document.getElementById('lobbyView').classList.add('hidden');
       document.getElementById('loginCard').classList.remove('hidden');
-      document.getElementById('studentBadge').textContent = '未登入';
+      document.getElementById('studentBadge').textContent = 'Guest / 未登入';
       ['coinBadge', 'ticketBadge', 'gameScoreBadge'].forEach(id => document.getElementById(id).classList.add('hidden'));
     }
 
@@ -447,17 +494,17 @@
       document.getElementById('lobbyStudentText').textContent = `${state.student.cls}班 ${state.student.seat}號 ${state.student.name}`;
       ['coinBadge', 'ticketBadge', 'gameScoreBadge'].forEach(id => document.getElementById(id).classList.remove('hidden'));
       document.getElementById('coinBadge').textContent = `🪙 ${state.coins}`;
-      document.getElementById('ticketBadge').textContent = `🎟️ ${state.subwayPasses} 券`;
-      document.getElementById('gameScoreBadge').textContent = `總分：${totalGame}`;
+      document.getElementById('ticketBadge').textContent = `🎟️ ${state.subwayPasses}`;
+      document.getElementById('gameScoreBadge').textContent = `Total: ${totalGame}`;
 
-      document.getElementById('heroOralScore').textContent = state.oralScore === null ? '尚未認證' : `${state.oralScore} 分`;
+      document.getElementById('heroOralScore').textContent = state.oralScore === null ? '未認證 / None' : `${state.oralScore} 分`;
       document.getElementById('heroUnlockStatus').textContent = state.oralUnlocked
-        ? '🔓 已解鎖關卡 10 雙人對戰'
+        ? '🔓 已解鎖關卡 10 (Unlocked)'
         : '🔒 達 60 分或由老師填 U 欄重登解鎖';
 
       document.getElementById('gameTotalScoreDisplay').textContent = `${totalGame} 分`;
       document.getElementById('coinDisplay').textContent = `${state.coins} 🪙`;
-      document.getElementById('ticketDisplay').textContent = `${uniqueTickets} / ${SUBWAY_TICKET_GOAL} 種`;
+      document.getElementById('ticketDisplay').textContent = `${uniqueTickets} / ${SUBWAY_TICKET_GOAL}`;
 
       renderLevelsGrid();
       renderTicketShop();
@@ -475,7 +522,7 @@
       startOralExam();
     }
 
-    // ================= 10 道不同玩法跑道關卡（每關皆有單字相關插畫） =================
+    // ================= 10 道多題庫關卡（每次點入皆重新洗牌） =================
     function renderLevelsGrid() {
       const grid = document.getElementById('levelsGrid');
       grid.innerHTML = LEVELS.map(lv => {
@@ -485,8 +532,8 @@
           <button onclick="openLevel(${lv.id})" class="track-card p-4 text-left btn-pop ${locked ? 'opacity-75 border-amber-300' : ''}">
             <div class="text-3xl mb-1.5">${lv.art}</div>
             <div class="flex justify-between items-center">
-              <span class="text-xs font-black text-emerald-800">第 ${lv.id} 關</span>
-              <span class="text-xs font-bold ${locked ? 'text-amber-600' : 'text-sky-700'}">${locked ? '🔒 鎖定' : `${score} 分`}</span>
+              <span class="text-xs font-black text-emerald-800">Lv. ${lv.id}</span>
+              <span class="text-xs font-bold ${locked ? 'text-amber-600' : 'text-sky-700'}">${locked ? '🔒 Lock' : `${score} pts`}</span>
             </div>
             <div class="font-extrabold text-slate-900 text-sm">${lv.title}</div>
             <div class="text-[11px] text-slate-500 mt-0.5">${lv.skills}</div>
@@ -495,231 +542,201 @@
       }).join('');
     }
 
-    let activeLevel = null, levelScore = 0, matchPickedLeft = null, matchDoneCount = 0, pvpRound = 0, pvpScore = 0;
+    let lvQueue = [], lvIdx = 0, lvCorrect = 0, lvIdActive = 1, matchPicked = null, matchPaired = 0, matchTotal = 4;
 
-    function finishLevel(id, earnedScore) {
+    function finishMultiLevel(id, earned) {
       const prev = Number((state.gameScores && state.gameScores[id]) || 0);
-      state.gameScores[id] = Math.max(prev, earnedScore);
+      state.gameScores[id] = Math.max(prev, earned);
       if (!state.completedLevels.includes(id)) state.completedLevels.push(id);
-      state.coins += earnedScore;
+      state.coins += earned;
       persistCurrentStudentProfile();
       renderLobby();
-      syncGameScoreToSheet(id, earnedScore, state.gameTotalScore);
+      syncGameScoreToSheet(id, earned, state.gameTotalScore);
       document.getElementById('levelStage').innerHTML = `
         <div class="text-center space-y-3 py-4">
           <div class="text-4xl">🏆</div>
-          <h4 class="text-xl font-black text-emerald-800">第 ${id} 關完成！獲得 ${earnedScore} 分與 +${earnedScore} 🪙</h4>
-          <button onclick="openLevel(${id})" class="px-4 py-2 rounded-xl bg-emerald-600 text-white font-bold btn-pop">再玩一次</button>
+          <h4 class="text-xl font-black text-emerald-800">第 ${id} 關完成！獲得 ${earned} 分與 +${earned} 🪙</h4>
+          <button onclick="openLevel(${id})" class="px-4 py-2 rounded-xl bg-emerald-600 text-white font-bold btn-pop">換一組新題目 · Play Again</button>
         </div>
       `;
     }
 
     function openLevel(id) {
       if (id === 10 && !state.oralUnlocked) {
-        return alert('第 10 關需口試達 60 分，或由老師將成績填入 U 欄後重登解鎖！');
+        return alert('第 10 關需口試達 60 分，或由老師填 U 欄後重登解鎖！');
       }
-      activeLevel = LEVELS.find(x => x.id === id);
-      const stage = document.getElementById('levelStage');
-      stage.classList.remove('hidden');
+      lvIdActive = id;
+      lvIdx = 0;
+      lvCorrect = 0;
+      document.getElementById('levelStage').classList.remove('hidden');
 
-      // 1. 聽音選活動
       if (id === 1) {
-        const target = FREE_TIME_ACTS[Math.floor(Math.random() * FREE_TIME_ACTS.length)];
-        const opts = [...FREE_TIME_ACTS].sort(() => Math.random() - 0.5).slice(0, 4);
-        if (!opts.some(x => x.id === target.id)) opts[0] = target;
-        stage.innerHTML = `
-          <div class="flex items-center gap-3 mb-4"><span class="text-4xl">🎧</span><div><h3 class="text-lg font-black">第 1 關：聽音選活動</h3><p class="text-xs text-slate-500">聽句子選出對應的 Free Time 活動</p></div></div>
-          <button onclick="speakText('She ${target.third} in her free time.')" class="px-4 py-2 rounded-xl bg-sky-100 text-sky-900 font-bold mb-4">🔊 播放句子</button>
-          <div class="grid grid-cols-2 gap-3">
-            ${opts.map(o => `<button onclick="finishLevel(1, ${o.id === target.id ? 20 : 5})" class="p-4 rounded-2xl border-2 border-emerald-200 font-bold hover:bg-emerald-50">${o.emoji} ${o.label}</button>`).join('')}
-          </div>
-        `;
-        return;
-      }
-
-      // 2. 活動配對賽
-      if (id === 2) {
-        matchPickedLeft = null;
-        matchDoneCount = 0;
-        const pairs = [...FREE_TIME_ACTS].sort(() => Math.random() - 0.5).slice(0, 4);
-        const rights = [...pairs].sort(() => Math.random() - 0.5);
-        stage.innerHTML = `
-          <div class="flex items-center gap-3 mb-4"><span class="text-4xl">🔗</span><div><h3 class="text-lg font-black">第 2 關：活動配對賽</h3><p class="text-xs text-slate-500">先點左邊原形動詞，再點右邊三單動詞完成 4 組配對</p></div></div>
+        // 第 1 關：聽音選活動（5 題隨機）
+        lvQueue = shuffle(FREE_TIME_ACTS).slice(0, 5).map(t => ({
+          kind: 'mcq', art: t.emoji, prompt: 'Listen and choose the activity:',
+          speak: `She ${t.third} in her free time.`,
+          opts: shuffle(FREE_TIME_ACTS).slice(0, 4).map(x => ({ label: `${x.emoji} ${x.label}`, ok: x.id === t.id }))
+        }));
+        renderMcqLevel();
+      } else if (id === 2) {
+        // 第 2 關：活動配對（每次抽 4 組不同配對）
+        const pairs = shuffle(FREE_TIME_ACTS).slice(0, 4);
+        matchPicked = null; matchPaired = 0; matchTotal = pairs.length;
+        const lefts = shuffle(pairs);
+        const rights = shuffle(pairs);
+        document.getElementById('levelStage').innerHTML = `
+          <div class="flex items-center gap-3 mb-3"><span class="text-4xl">🔗</span><div><h3 class="text-lg font-black">第 2 關：活動配對 (Match 4 Pairs)</h3><p class="text-xs text-slate-500">先點左邊原形，再點右邊正確三單動詞。</p></div></div>
           <div class="grid grid-cols-2 gap-4">
-            <div class="space-y-2">${pairs.map(p => `<button data-match="${p.id}" onclick="pickMatch('L','${p.id}',this)" class="w-full p-3 rounded-xl border-2 font-bold">${p.emoji} ${p.label}</button>`).join('')}</div>
-            <div class="space-y-2">${rights.map(p => `<button data-match="${p.id}" onclick="pickMatch('R','${p.id}',this)" class="w-full p-3 rounded-xl border-2 font-bold">${p.third}</button>`).join('')}</div>
+            <div class="space-y-2">${lefts.map(p => `<button onclick="pickPair('L','${p.id}',this)" class="w-full p-3 rounded-xl border-2 font-bold">${p.emoji} ${p.label}</button>`).join('')}</div>
+            <div class="space-y-2">${rights.map(p => `<button onclick="pickPair('R','${p.id}',this)" class="w-full p-3 rounded-xl border-2 font-bold">${p.third}</button>`).join('')}</div>
           </div>
         `;
-        return;
-      }
-
-      // 3. 找字小偵探
-      if (id === 3) {
-        const target = PHONICS_WORDS[Math.floor(Math.random() * PHONICS_WORDS.length)];
-        const pool = [...PHONICS_WORDS].sort(() => Math.random() - 0.5).slice(0, 8);
-        if (!pool.includes(target)) pool[0] = target;
-        stage.innerHTML = `
-          <div class="flex items-center gap-3 mb-4"><span class="text-4xl">🔍</span><div><h3 class="text-lg font-black">第 3 關：找字小偵探</h3><p class="text-xs text-slate-500">找出目標單字：<b class="text-rose-600 text-base">${target}</b></p></div></div>
-          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
-            ${pool.map(w => `<button onclick="finishLevel(3, ${w === target ? 20 : 5})" class="p-3 rounded-xl border-2 border-amber-200 font-black hover:bg-amber-50">${w}</button>`).join('')}
-          </div>
-        `;
-        return;
-      }
-
-      // 4. oi/oy 聽辨
-      if (id === 4) {
-        const oioy = ['coin', 'oil', 'point', 'boy', 'joy', 'soybeans'];
-        const target = aioyPick(oioy);
-        stage.innerHTML = `
-          <div class="flex items-center gap-3 mb-4"><span class="text-4xl">🪙</span><div><h3 class="text-lg font-black">第 4 關：oi / oy 聽辨</h3><p class="text-xs text-slate-500">聽發音選出正確單字</p></div></div>
-          <button onclick="speakText('${target}')" class="px-4 py-2 rounded-xl bg-amber-100 text-amber-950 font-bold mb-4">🔊 聽單字</button>
-          <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
-            ${oioy.map(w => `<button onclick="finishLevel(4, ${w === target ? 20 : 5})" class="p-3 rounded-xl border-2 border-sky-200 font-bold hover:bg-sky-50">${w}</button>`).join('')}
-          </div>
-        `;
-        return;
-      }
-
-      // 5. ou/ow 拼字
-      if (id === 5) {
-        const ouow = ['bounce', 'cloud', 'house', 'shout', 'clown', 'owl'];
-        const target = ouow[Math.floor(Math.random() * ouow.length)];
-        stage.innerHTML = `
-          <div class="flex items-center gap-3 mb-4"><span class="text-4xl">☁️</span><div><h3 class="text-lg font-black">第 5 關：ou / ow 拼字挑戰</h3><p class="text-xs text-slate-500">聽發音並拼出正確單字</p></div></div>
-          <button onclick="speakText('${target}')" class="px-4 py-2 rounded-xl bg-sky-100 text-sky-900 font-bold mb-3">🔊 聽單字</button>
-          <div class="flex gap-2 max-w-md">
-            <input id="spellInp" type="text" placeholder="輸入拼字" class="border rounded-xl px-3 py-2 flex-1" />
-            <button onclick="checkSpell('${target}')" class="px-4 py-2 rounded-xl bg-emerald-600 text-white font-bold">送出</button>
-          </div>
-        `;
-        return;
-      }
-
-      // 6. 三單文法配對
-      if (id === 6) {
-        const pairs = [
-          { l: 'He + go jogging', r: 'goes jogging' },
-          { l: 'She + watch TV', r: 'watches TV' },
-          { l: 'He + study English', r: 'studies English' }
+      } else if (id === 3) {
+        // 第 3 關：找字小偵探（5 題隨機）
+        lvQueue = shuffle(PHONICS_WORDS).slice(0, 5).map(w => ({
+          kind: 'mcq', art: '🔍', prompt: `Find the word: "${w}"`,
+          speak: w,
+          opts: shuffle(PHONICS_WORDS).slice(0, 4).map(x => ({ label: x, ok: x === w }))
+        }));
+        renderMcqLevel();
+      } else if (id === 4) {
+        // 第 4 關：oi / oy 聽辨（5 題隨機）
+        const pool = ['coin','oil','point','soil','boy','joy','soybeans','toy'];
+        lvQueue = shuffle(pool).slice(0, 5).map(w => ({
+          kind: 'mcq', art: '🪙', prompt: 'Listen to the oi/oy sound:',
+          speak: w,
+          opts: shuffle(pool).slice(0, 4).map(x => ({ label: x, ok: x === w }))
+        }));
+        renderMcqLevel();
+      } else if (id === 5) {
+        // 第 5 關：ou / ow 拼字（5 題隨機）
+        const pool = ['bounce','cloud','house','shout','clown','crowd','owl','shower'];
+        lvQueue = shuffle(pool).slice(0, 5).map(w => ({ kind: 'spell', art: '☁️', word: w }));
+        renderSpellLevel();
+      } else if (id === 6) {
+        // 第 6 關：三單文法配對（5 題隨機）
+        const bank = [
+          { sub: 'He', base: 'go jogging', ans: 'goes jogging', wrong: 'go jogging' },
+          { sub: 'She', base: 'listen to music', ans: 'listens to music', wrong: 'listen to music' },
+          { sub: 'He', base: 'study English', ans: 'studies English', wrong: 'study English' },
+          { sub: 'She', base: 'do her homework', ans: 'does her homework', wrong: 'do her homework' },
+          { sub: 'He', base: 'have lunch', ans: 'has lunch', wrong: 'have lunch' }
         ];
-        stage.innerHTML = `
-          <div class="flex items-center gap-3 mb-4"><span class="text-4xl">🧩</span><div><h3 class="text-lg font-black">第 6 關：三單文法配對</h3><p class="text-xs text-slate-500">選出正確的第三人稱單數變化</p></div></div>
-          <div class="space-y-3">
-            ${pairs.map((p, i) => `
-              <div class="p-3 rounded-xl border flex flex-wrap items-center justify-between gap-2">
-                <span class="font-bold">${p.l}</span>
-                <select id="g6_${i}" class="border rounded-lg px-3 py-1.5">
-                  <option value="">請選擇</option>
-                  <option value="${p.r}">${p.r}</option>
-                  <option value="wrong">${p.l.split('+')[1].trim()}</option>
-                </select>
-              </div>
-            `).join('')}
-          </div>
-          <button onclick="checkGrammarMatch()" class="mt-4 px-5 py-2.5 rounded-xl bg-emerald-600 text-white font-bold">完成配對</button>
-        `;
-        return;
-      }
-
-      // 7. 作息找時間
-      if (id === 7) {
-        const rt = ROUTINE_ACTS[Math.floor(Math.random() * ROUTINE_ACTS.length)];
-        stage.innerHTML = `
-          <div class="flex items-center gap-3 mb-4"><span class="text-4xl">${rt.emoji}</span><div><h3 class="text-lg font-black">第 7 關：作息找時間</h3><p class="text-xs text-slate-500">句子：She ${rt.third} at ____.</p></div></div>
-          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
-            ${ROUTINE_ACTS.map(x => `<button onclick="finishLevel(7, ${x.time === rt.time ? 20 : 5})" class="p-3 rounded-xl border-2 border-emerald-200 font-bold hover:bg-emerald-50">${x.time}</button>`).join('')}
-          </div>
-        `;
-        return;
-      }
-
-      // 8. 圖文短文閱讀
-      if (id === 8) {
-        stage.innerHTML = `
-          <div class="flex items-center gap-3 mb-4"><span class="text-4xl">🚲</span><div><h3 class="text-lg font-black">第 8 關：圖文短文閱讀</h3><p class="text-xs text-slate-500">看圖讀短文並完成選擇與填空</p></div></div>
-          <p class="p-4 rounded-2xl bg-emerald-50 border text-sm font-semibold mb-3">Emma is on the school track. She rides a bike in her free time and goes home at 4:30 p.m.</p>
-          <div class="flex flex-wrap gap-2 items-center">
-            <span class="text-sm font-bold">She goes home ____ 4:30 p.m.</span>
-            <input id="r8Inp" type="text" placeholder="at / in / on" class="border rounded-xl px-3 py-1.5 w-28" />
-            <button onclick="finishLevel(8, (document.getElementById('r8Inp').value.trim().toLowerCase()==='at')?20:10)" class="px-4 py-1.5 rounded-xl bg-emerald-600 text-white font-bold">送出</button>
-          </div>
-        `;
-        return;
-      }
-
-      // 9. U1-U2 聽寫
-      if (id === 9) {
-        const items = [
+        lvQueue = shuffle(bank).map(b => ({
+          kind: 'mcq', art: '🧩', prompt: `${b.sub} + (${b.base}) →`,
+          speak: `${b.sub} ${b.ans}.`,
+          opts: shuffle([{ label: b.ans, ok: true }, { label: b.wrong, ok: false }])
+        }));
+        renderMcqLevel();
+      } else if (id === 7) {
+        // 第 7 關：作息找時間（5 題隨機）
+        lvQueue = shuffle(ROUTINE_ACTS).slice(0, 5).map(r => ({
+          kind: 'mcq', art: r.emoji, prompt: `What time does she ${r.label.replace('my ', 'her ')}?`,
+          speak: `She ${r.third} at ${r.time}.`,
+          opts: shuffle(ROUTINE_ACTS).slice(0, 4).map(x => ({ label: x.time, ok: x.time === r.time }))
+        }));
+        renderMcqLevel();
+      } else if (id === 8) {
+        // 第 8 關：圖文閱讀（5 題隨機）
+        const bank = [
+          { art: '🚲', text: 'Tom rides a bike in his free time.', q: 'What does Tom do?', ans: 'ride a bike', opts: ['ride a bike', 'go to bed', 'take a shower'] },
+          { art: '🏫', text: 'Amy goes to school at 7:30 a.m.', q: 'When does Amy go to school?', ans: 'at 7:30 a.m.', opts: ['at 7:30 a.m.', 'at 9:30 p.m.', 'by bus'] },
+          { art: '🚌', text: 'I go to school by bus.', q: 'How do I go to school?', ans: 'by bus', opts: ['by bus', 'from Taiwan', 'at 6:30 a.m.'] },
+          { art: '🇹🇼', text: 'I am from Taiwan.', q: 'Where am I from?', ans: 'Taiwan', opts: ['Taiwan', 'soccer', 'lunch'] },
+          { art: '🚿', text: 'He takes a shower at 8:00 p.m.', q: 'What time does he take a shower?', ans: 'at 8:00 p.m.', opts: ['at 8:00 p.m.', 'at 12:00 p.m.', 'at 7:30 a.m.'] }
+        ];
+        lvQueue = shuffle(bank).map(b => ({
+          kind: 'mcq', art: b.art, prompt: `${b.text} — ${b.q}`,
+          speak: b.text,
+          opts: shuffle(b.opts).map(o => ({ label: o, ok: o === b.ans }))
+        }));
+        renderMcqLevel();
+      } else if (id === 9) {
+        // 第 9 關：U1-U2 聽寫（5 題隨機）
+        const bank = [
           { say: 'I am from Taiwan.', ans: 'from' },
-          { say: 'I go to school by bus.', ans: 'by' }
+          { say: 'I go to school by bus.', ans: 'by' },
+          { say: 'I get up at six thirty.', ans: 'at' },
+          { say: 'She listens to music.', ans: 'listens' },
+          { say: 'He does his homework.', ans: 'does' }
         ];
-        const pick = items[Math.floor(Math.random() * items.length)];
-        stage.innerHTML = `
-          <div class="flex items-center gap-3 mb-4"><span class="text-4xl">🚌</span><div><h3 class="text-lg font-black">第 9 關：U1-U2 聽句填空</h3><p class="text-xs text-slate-500">聽句子填入正確介係詞</p></div></div>
-          <button onclick="speakText('${pick.say}')" class="px-4 py-2 rounded-xl bg-sky-100 text-sky-900 font-bold mb-3">🔊 聽句子</button>
-          <div class="flex gap-2 max-w-md">
-            <input id="d9Inp" type="text" placeholder="輸入介係詞" class="border rounded-xl px-3 py-2 flex-1" />
-            <button onclick="finishLevel(9, (document.getElementById('d9Inp').value.trim().toLowerCase()==='${pick.ans}')?20:10)" class="px-4 py-2 rounded-xl bg-emerald-600 text-white font-bold">送出</button>
-          </div>
-        `;
-        return;
+        lvQueue = shuffle(bank).map(b => ({ kind: 'spell', art: '🚌', word: b.ans, say: b.say }));
+        renderSpellLevel();
+      } else {
+        // 第 10 關：雙人對戰決賽（5 題隨機）
+        const bank = [
+          { q: 'What do you do in your free time?', ans: 'I ride a bike.', opts: ['I ride a bike.', 'I am 10.'] },
+          { q: 'Where are you from?', ans: 'I am from Taiwan.', opts: ['I am from Taiwan.', 'At 7:30.'] },
+          { q: 'How do you go to school?', ans: 'By bus.', opts: ['By bus.', 'Yes, I do.'] },
+          { q: 'What time do you get up?', ans: 'At 6:30 a.m.', opts: ['At 6:30 a.m.', 'A boy.'] },
+          { q: 'What does she do in her free time?', ans: 'She reads books.', opts: ['She reads books.', 'At school.'] }
+        ];
+        lvQueue = shuffle(bank).map(b => ({
+          kind: 'mcq', art: '⚔️', prompt: b.q, speak: b.q,
+          opts: shuffle(b.opts).map(o => ({ label: o, ok: o === b.ans }))
+        }));
+        renderMcqLevel();
       }
-
-      // 10. 雙人對戰決賽
-      pvpRound = 0; pvpScore = 0;
-      renderPvpRound();
     }
 
-    function aioyPick(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
-
-    function pickMatch(side, key, btn) {
+    function pickPair(side, id, btn) {
       if (side === 'L') {
-        matchPickedLeft = { key, btn };
+        matchPicked = { id, btn };
         btn.classList.add('border-emerald-600', 'bg-emerald-50');
-      } else if (matchPickedLeft) {
-        if (matchPickedLeft.key === key) {
+      } else if (matchPicked) {
+        if (matchPicked.id === id) {
           btn.classList.add('border-emerald-600', 'bg-emerald-100');
-          matchPickedLeft.btn.disabled = true;
-          btn.disabled = true;
-          matchDoneCount++;
-          if (matchDoneCount >= 4) finishLevel(2, 20);
+          matchPicked.btn.disabled = true; btn.disabled = true;
+          matchPaired++;
+          if (matchPaired >= matchTotal) finishMultiLevel(2, 20);
         } else {
-          matchPickedLeft.btn.classList.remove('border-emerald-600', 'bg-emerald-50');
+          matchPicked.btn.classList.remove('border-emerald-600', 'bg-emerald-50');
         }
-        matchPickedLeft = null;
+        matchPicked = null;
       }
     }
 
-    function checkSpell(ans) {
-      const v = (document.getElementById('spellInp').value || '').trim().toLowerCase();
-      finishLevel(5, v === ans.toLowerCase() ? 20 : 5);
-    }
-
-    function checkGrammarMatch() {
-      const ok = ['g6_0', 'g6_1', 'g6_2'].every(id => {
-        const el = document.getElementById(id);
-        return el && el.value && el.value !== 'wrong';
-      });
-      finishLevel(6, ok ? 20 : 10);
-    }
-
-    const PVP_QS = [
-      { q: 'What do you do in your free time?', opts: ['go jogging', 'by bus'], ans: 'go jogging' },
-      { q: 'Where are you from?', opts: ['Taiwan', 'six thirty'], ans: 'Taiwan' },
-      { q: 'How do you go to school?', opts: ['by bus', 'play baseball'], ans: 'by bus' }
-    ];
-    function renderPvpRound() {
-      const stage = document.getElementById('levelStage');
-      if (pvpRound >= PVP_QS.length) { finishLevel(10, pvpScore * 10); return; }
-      const item = PVP_QS[pvpRound];
-      stage.innerHTML = `
-        <div class="flex items-center gap-3 mb-3"><span class="text-4xl">⚔️</span><h3 class="text-lg font-black">第 10 關：雙人對戰決賽（第 ${pvpRound + 1} / ${PVP_QS.length} 題）</h3></div>
-        <div class="text-xl font-bold mb-4">${item.q}</div>
-        <div class="grid grid-cols-2 gap-3">
-          ${item.opts.map(o => `<button onclick="if('${o}'==='${item.ans}')pvpScore++;pvpRound++;renderPvpRound();" class="p-4 rounded-xl border-2 border-indigo-200 font-bold hover:bg-indigo-50">${o}</button>`).join('')}
+    function renderMcqLevel() {
+      const q = lvQueue[lvIdx];
+      document.getElementById('levelStage').innerHTML = `
+        <div class="flex items-center justify-between mb-3">
+          <div class="flex items-center gap-3"><span class="text-4xl">${q.art}</span><h3 class="text-lg font-black">Lv.${lvIdActive} (${lvIdx + 1}/${lvQueue.length})</h3></div>
+          <button onclick="speakText('${q.speak.replace(/'/g, '')}')" class="px-3 py-1.5 rounded-xl bg-sky-100 text-sky-900 text-xs font-bold">🔊 Listen</button>
+        </div>
+        <p class="font-bold text-slate-900 mb-4">${q.prompt}</p>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          ${q.opts.map(o => `<button onclick="answerMcq(${o.ok})" class="p-3.5 rounded-xl border-2 border-emerald-200 font-bold hover:bg-emerald-50">${o.label}</button>`).join('')}
         </div>
       `;
+    }
+
+    function answerMcq(ok) {
+      if (ok) lvCorrect++;
+      lvIdx++;
+      if (lvIdx < lvQueue.length) renderMcqLevel();
+      else finishMultiLevel(lvIdActive, lvCorrect * 5);
+    }
+
+    function renderSpellLevel() {
+      const q = lvQueue[lvIdx];
+      document.getElementById('levelStage').innerHTML = `
+        <div class="flex items-center justify-between mb-3">
+          <div class="flex items-center gap-3"><span class="text-4xl">${q.art}</span><h3 class="text-lg font-black">Lv.${lvIdActive} Spell (${lvIdx + 1}/${lvQueue.length})</h3></div>
+          <button onclick="speakText('${(q.say || q.word).replace(/'/g, '')}')" class="px-3 py-1.5 rounded-xl bg-sky-100 text-sky-900 text-xs font-bold">🔊 Listen</button>
+        </div>
+        <div class="flex gap-2 max-w-md">
+          <input id="lvSpellInp" type="text" placeholder="Type word / 輸入單字" class="border rounded-xl px-3 py-2 flex-1" />
+          <button onclick="answerSpell('${q.word}')" class="px-4 py-2 rounded-xl bg-emerald-600 text-white font-bold">Submit</button>
+        </div>
+      `;
+    }
+
+    function answerSpell(ans) {
+      const v = (document.getElementById('lvSpellInp').value || '').trim().toLowerCase();
+      if (v === ans.toLowerCase()) lvCorrect++;
+      lvIdx++;
+      if (lvIdx < lvQueue.length) renderSpellLevel();
+      else finishMultiLevel(lvIdActive, lvCorrect * 5);
     }
 
     // ================= 活動券商店 =================
@@ -733,35 +750,31 @@
             <div>
               <div class="text-3xl mb-1">${act.emoji}</div>
               <div class="font-black text-slate-900">${act.label}</div>
-              <div class="text-xs text-slate-500">三單：${act.third}</div>
+              <div class="text-xs text-slate-500">${act.third}</div>
             </div>
             <button onclick="buyActivityTicket('${act.id}', ${act.price})" ${owned ? 'disabled' : ''} class="w-full py-2 rounded-xl font-bold text-sm ${owned ? 'bg-lime-200 text-emerald-900' : 'bg-amber-400 hover:bg-amber-500 text-slate-950 btn-pop'}">
-              ${owned ? '✅ 已蒐集' : `購買活動券（${act.price} 🪙）`}
+              ${owned ? '✅ Collected' : `Buy (${act.price} 🪙)`}
             </button>
           </div>
         `;
       }).join('');
     }
-
     function buyActivityTicket(id, price) {
-      if (state.coins < price) return alert('金幣不足，先去跑道關卡賺金幣吧！');
+      if (state.coins < price) return alert('金幣不足 / Not enough coins!');
       state.coins -= price;
       if (!state.ownedTickets.includes(id)) state.ownedTickets.push(id);
-      persistCurrentStudentProfile();
-      renderLobby();
+      persistCurrentStudentProfile(); renderLobby();
     }
-
     function exchangeSubwayPass() {
       const unique = new Set(state.ownedTickets || []);
-      if (unique.size < SUBWAY_TICKET_GOAL) return alert(`還差 ${SUBWAY_TICKET_GOAL - unique.size} 種不同活動券才能兌換！`);
+      if (unique.size < SUBWAY_TICKET_GOAL) return alert(`還差 ${SUBWAY_TICKET_GOAL - unique.size} 種券！`);
       state.ownedTickets = [];
       state.subwayPasses = Number(state.subwayPasses || 0) + 1;
-      persistCurrentStudentProfile();
-      renderLobby();
-      alert('🎉 兌換成功！獲得 1 張《Subway Surfers》入場券！');
+      persistCurrentStudentProfile(); renderLobby();
+      alert('🎉 獲得 1 張地鐵跑酷入場券 / 1 Subway Pass!');
     }
 
-    // ================= 《Subway Surfers》地鐵跑酷 =================
+    // ================= 地鐵跑酷 =================
     let runnerLane = 1, subwayInterval = null, subwaySpawnTimer = null, subwayScoreVal = 0, subwayTimeLeft = 30, subwayTarget = '';
     function moveRunner(delta) {
       runnerLane = Math.max(0, Math.min(2, runnerLane + delta));
@@ -774,14 +787,14 @@
     });
     function speakCurrentSubwayTarget() { if (subwayTarget) speakText(subwayTarget); }
     function startSubwayRun() {
-      if (Number(state.subwayPasses || 0) <= 0) return alert('沒有《Subway Surfers》入場券！請先集滿 5 種活動券兌換。');
+      if (Number(state.subwayPasses || 0) <= 0) return alert('沒有入場券！集滿 5 種活動券兌換。');
       clearInterval(subwayInterval); clearInterval(subwaySpawnTimer);
       document.querySelectorAll('.subway-word').forEach(n => n.remove());
       state.subwayPasses -= 1; persistCurrentStudentProfile(); renderLobby();
       runnerLane = 1; moveRunner(0); subwayScoreVal = 0; subwayTimeLeft = 30;
       subwayTarget = PHONICS_WORDS[Math.floor(Math.random() * PHONICS_WORDS.length)];
       document.getElementById('subwayTargetWord').textContent = subwayTarget;
-      document.getElementById('subwayScore').textContent = '得分：0';
+      document.getElementById('subwayScore').textContent = 'Score: 0';
       document.getElementById('subwayTimer').textContent = '⏱️ 30s';
       speakText(subwayTarget);
 
@@ -792,13 +805,13 @@
           clearInterval(subwayInterval); clearInterval(subwaySpawnTimer);
           const bonus = Math.floor(subwayScoreVal / 2);
           state.coins += bonus; persistCurrentStudentProfile(); renderLobby();
-          alert(`🚇 衝刺結束！得分 ${subwayScoreVal}，額外獲得 ${bonus} 🪙！`);
+          alert(`🚇 Finish! Score ${subwayScoreVal}, +${bonus} 🪙`);
         }
       }, 1000);
 
       subwaySpawnTimer = setInterval(() => {
         if (subwayTimeLeft <= 0) return;
-        const pool = [...PHONICS_WORDS].sort(() => Math.random() - 0.5).slice(0, 3);
+        const pool = shuffle(PHONICS_WORDS).slice(0, 3);
         if (!pool.includes(subwayTarget)) pool[Math.floor(Math.random() * 3)] = subwayTarget;
         pool.forEach((word, laneIdx) => {
           const el = document.createElement('div');
@@ -813,7 +826,7 @@
               clearInterval(fall);
               if (runnerLane === laneIdx && word === subwayTarget) {
                 subwayScoreVal += 10;
-                document.getElementById('subwayScore').textContent = `得分：${subwayScoreVal}`;
+                document.getElementById('subwayScore').textContent = `Score: ${subwayScoreVal}`;
                 subwayTarget = PHONICS_WORDS[Math.floor(Math.random() * PHONICS_WORDS.length)];
                 document.getElementById('subwayTargetWord').textContent = subwayTarget;
                 speakText(subwayTarget);
@@ -825,43 +838,100 @@
       }, 2100);
     }
 
-    // ================= 20 題口說認證 =================
+    // ================= 10 題口說認證（依指定題型） =================
     let oralQuestions = [], oralIndex = 0, oralAnswers = [], activeRecognizer = null, isRecording = false, pendingReview = null;
+
     function buildOralQuestions() {
-      const qs = [];
-      for (let i = 0; i < 20; i++) {
-        const act = FREE_TIME_ACTS[i % FREE_TIME_ACTS.length];
-        const rt = ROUTINE_ACTS[i % ROUTINE_ACTS.length];
-        if (i < 5) qs.push({ q: `What does he do in his free time? (${act.emoji} ${act.label})`, ansHint: act.third });
-        else if (i < 10) qs.push({ q: `What time does she ${rt.label}? (${rt.emoji} ${rt.time})`, ansHint: rt.time });
-        else if (i < 15) qs.push({ q: `Say the word: ${PHONICS_WORDS[i % PHONICS_WORDS.length]}`, ansHint: PHONICS_WORDS[i % PHONICS_WORDS.length] });
-        else qs.push({ q: i % 2 === 0 ? 'Where are you from?' : 'How do you go to school?', ansHint: i % 2 === 0 ? 'Taiwan' : 'bus' });
-      }
-      return qs;
+      const gender = Math.random() < 0.5 ? 'boy' : 'girl';
+      const pro = gender === 'boy' ? 'he' : 'she';
+      const pos = gender === 'boy' ? 'his' : 'her';
+      const actFree = FREE_TIME_ACTS[Math.floor(Math.random() * FREE_TIME_ACTS.length)];
+      const actRoutine4 = ROUTINE_ACTS[Math.floor(Math.random() * ROUTINE_ACTS.length)];
+      const actRoutine5 = ROUTINE_ACTS[Math.floor(Math.random() * ROUTINE_ACTS.length)];
+      const phonics5 = shuffle(PHONICS_WORDS).slice(0, 5);
+
+      const q1to5 = [
+        {
+          qNo: 1, art: '🙋',
+          q: 'What do you do in your free time?',
+          guide: 'Answer: I ____ in my free time.',
+          hint: 'bike'
+        },
+        {
+          qNo: 2, art: `${gender === 'boy' ? '👦' : '👧'} ${actFree.emoji}`,
+          q: `What does ${pro} do in ${pos} free time?`,
+          guide: `Answer: ${pro[0].toUpperCase() + pro.slice(1)} ${actFree.third}.`,
+          hint: actFree.label.split(' ')[0]
+        },
+        {
+          qNo: 3, art: '⏰',
+          q: 'What time do you get up?',
+          guide: 'Answer: I get up at ____.',
+          hint: 'a.m.'
+        },
+        {
+          qNo: 4, art: `${actRoutine4.emoji}`,
+          q: `What time do you ${actRoutine4.label}?`,
+          guide: `Answer: I ${actRoutine4.label} at ${actRoutine4.time}.`,
+          hint: 'at'
+        },
+        {
+          qNo: 5, art: `${gender === 'boy' ? '👦' : '👧'} ${actRoutine5.emoji}`,
+          q: `What time does ${pro} ${actRoutine5.label.replace('my ', pos + ' ')}?`,
+          guide: `Answer: ${pro[0].toUpperCase() + pro.slice(1)} ${actRoutine5.third} at ${actRoutine5.time}.`,
+          hint: 'at'
+        }
+      ];
+
+      const q6to10 = phonics5.map((w, idx) => ({
+        qNo: 6 + idx, art: '🔊',
+        q: `Listen to the phonics word & repeat aloud: [ ? ]`,
+        guide: '先聽發音選單字，再大聲覆讀 (Listen, pick the word, and repeat).',
+        speak: w,
+        choices: shuffle([w, ...shuffle(PHONICS_WORDS.filter(x => x !== w)).slice(0, 3)]),
+        hint: w
+      }));
+
+      return [...q1to5, ...q6to10];
     }
+
     function stopRecognizer() { if (activeRecognizer) { try { activeRecognizer.stop(); } catch (e) {} activeRecognizer = null; } isRecording = false; }
     function startOralExam() { stopRecognizer(); oralQuestions = buildOralQuestions(); oralIndex = 0; oralAnswers = []; pendingReview = null; renderOralQuestion(); }
+
     function renderOralQuestion() {
       const q = oralQuestions[oralIndex];
+      const choicesHtml = q.choices ? `
+        <div class="mb-3 space-y-2">
+          <button onclick="speakText('${q.speak}')" class="px-4 py-1.5 rounded-xl bg-sky-100 text-sky-900 font-bold text-sm">🔊 Play Phonics / 聽發音</button>
+          <div class="flex flex-wrap justify-center gap-2">
+            ${q.choices.map(c => `<button onclick="document.getElementById('oralTextInput').value='${c}'" class="px-3 py-1.5 rounded-xl border-2 border-amber-300 font-bold text-sm hover:bg-amber-50">${c}</button>`).join('')}
+          </div>
+        </div>
+      ` : '';
+
       document.getElementById('oralStage').innerHTML = `
-        <div class="text-xs font-bold text-emerald-700 mb-1">第 ${oralIndex + 1} / 20 題（5 分）</div>
-        <h3 class="text-xl font-black mb-3">${q.q}</h3>
-        <div id="recStatusBanner" class="hidden my-2 inline-flex items-center gap-2 px-3 py-1 rounded-full bg-rose-50 text-rose-700 text-xs font-bold"><span class="w-2 h-2 rounded-full bg-rose-600 rec-dot"></span>錄音中...</div>
+        <div class="text-xs font-bold text-emerald-700 mb-1">Question ${oralIndex + 1} / 10 (10 pts)</div>
+        <div class="text-5xl mb-2">${q.art}</div>
+        <h3 class="text-xl font-black mb-1">${q.q}</h3>
+        <p class="text-sm text-slate-500 mb-3">${q.guide}</p>
+        ${choicesHtml}
+        <div id="recStatusBanner" class="hidden my-2 inline-flex items-center gap-2 px-3 py-1 rounded-full bg-rose-50 text-rose-700 text-xs font-bold"><span class="w-2 h-2 rounded-full bg-rose-600 rec-dot"></span>Recording...</div>
         <div class="flex flex-wrap justify-center gap-2 max-w-xl mx-auto">
-          <button onclick="toggleSpeechRecording()" class="px-4 py-2 rounded-xl bg-rose-600 text-white font-bold">🎙️ 錄音</button>
-          <input id="oralTextInput" type="text" placeholder="輸入或辨識作答" class="border rounded-xl px-3 py-2 flex-1" />
-          <button onclick="evaluateOralReview()" class="px-4 py-2 rounded-xl bg-emerald-600 text-white font-bold">評分</button>
+          <button onclick="toggleSpeechRecording()" class="px-4 py-2 rounded-xl bg-rose-600 text-white font-bold">🎙️ Record</button>
+          <input id="oralTextInput" type="text" placeholder="Speak or type answer" class="border rounded-xl px-3 py-2 flex-1" />
+          <button onclick="evaluateOralReview()" class="px-4 py-2 rounded-xl bg-emerald-600 text-white font-bold">Score</button>
         </div>
         <div id="oralReviewPanel" class="hidden mt-4 p-4 rounded-xl bg-slate-50 border max-w-xl mx-auto text-left space-y-2">
           <div id="reviewScoreBadge" class="font-black text-emerald-700"></div>
           <div id="reviewTranscript" class="text-sm"></div>
           <div class="flex gap-2 justify-end">
-            <button onclick="renderOralQuestion()" class="px-3 py-1.5 rounded-xl bg-amber-100 text-amber-900 font-bold text-xs">重錄</button>
-            <button onclick="confirmOralNext()" class="px-4 py-1.5 rounded-xl bg-sky-600 text-white font-bold text-xs">${oralIndex + 1 < 20 ? '下一題' : '完成認證'}</button>
+            <button onclick="renderOralQuestion()" class="px-3 py-1.5 rounded-xl bg-amber-100 text-amber-900 font-bold text-xs">Retry</button>
+            <button onclick="confirmOralNext()" class="px-4 py-1.5 rounded-xl bg-sky-600 text-white font-bold text-xs">${oralIndex + 1 < 10 ? 'Next →' : 'Finish'}</button>
           </div>
         </div>
       `;
     }
+
     function toggleSpeechRecording() {
       const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
       if (!SR) return alert('此瀏覽器不支援語音辨識，請直接輸入。');
@@ -872,48 +942,131 @@
       rec.onend = () => { isRecording = false; document.getElementById('recStatusBanner')?.classList.add('hidden'); };
       rec.start();
     }
+
     function evaluateOralReview() {
       const q = oralQuestions[oralIndex];
       const ans = (document.getElementById('oralTextInput').value || '').trim();
-      if (!ans) return alert('請先錄音或輸入作答');
-      const ok = ans.toLowerCase().includes(q.ansHint.toLowerCase().split(' ')[0]);
-      pendingReview = { qNo: oralIndex + 1, question: q.q, answer: ans, score: ok ? 5 : 2 };
-      document.getElementById('reviewScoreBadge').textContent = `評分：${pendingReview.score} / 5 分`;
-      document.getElementById('reviewTranscript').textContent = `作答：${ans}`;
+      if (!ans) return alert('請先錄音或輸入作答！');
+      const ok = ans.toLowerCase().includes(q.hint.toLowerCase());
+      pendingReview = { qNo: q.qNo, question: q.q, answer: ans, score: ok ? 10 : 6 };
+      document.getElementById('reviewScoreBadge').textContent = `Score: ${pendingReview.score} / 10`;
+      document.getElementById('reviewTranscript').textContent = `Answer: ${ans}`;
       document.getElementById('oralReviewPanel').classList.remove('hidden');
     }
+
     function confirmOralNext() {
       if (!pendingReview) return;
       oralAnswers.push(pendingReview); pendingReview = null; oralIndex++;
       if (oralIndex < oralQuestions.length) renderOralQuestion(); else finishOralExam();
     }
+
     function finishOralExam() {
       const total = oralAnswers.reduce((s, x) => s + x.score, 0);
       state.oralScore = total; state.oralUnlocked = total >= PASS_ORAL_SCORE;
       const rec = { time: new Date().toLocaleString('zh-TW'), cls: state.student.cls, seatNo: state.student.seat, studentName: state.student.name, totalScore: total, details: oralAnswers, synced: false };
       state.records.unshift(rec); persistCurrentStudentProfile(); renderLobby(); sendOralScoreToSheet(rec, oralAnswers);
-      document.getElementById('oralStage').innerHTML = `<div class="text-xl font-black text-emerald-700">🎉 口說完成：${total} 分（${state.oralUnlocked ? '已解鎖關卡 10' : '未達 60 分，可請老師指課本考後填 U 欄'}）</div>`;
+      document.getElementById('oralStage').innerHTML = `<div class="text-xl font-black text-emerald-700">🎉 Oral Score: ${total} / 100 (${state.oralUnlocked ? 'Lv.10 Unlocked!' : 'Below 60'})</div>`;
     }
+
     function sendOralScoreToSheet(record, details) {
       const payload = { key: state.config.bridgeKey, action: 'saveOralScore', grade: 'G5', examTag: state.config.examTag, cls: record.cls, seatNo: Number(record.seatNo), studentName: record.studentName, totalScore: Number(record.totalScore), keepHighest: true, details };
       fetch(state.config.gasUrl, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(payload) })
-        .then(() => { record.synced = true; document.getElementById('syncStatus').textContent = '✅ 已送出至 U 欄'; persistCurrentStudentProfile(); })
+        .then(() => { record.synced = true; document.getElementById('syncStatus').textContent = '✅ Synced to U'; persistCurrentStudentProfile(); })
         .catch(() => { state.pendingSync.push(payload); saveState(); });
     }
     function retryPendingSync() { const q = [...state.pendingSync]; state.pendingSync = []; q.forEach(p => sendOralScoreToSheet(p, p.details || [])); }
     function syncGameScoreToSheet(levelId, levelScore, totalScore) {
       if (!state.student || !state.config.gasUrl) return;
       fetch(state.config.gasUrl, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ key: state.config.bridgeKey, action: 'saveGameProgress', cls: state.student.cls, seatNo: Number(state.student.seat), studentName: state.student.name, levelId, levelScore, gameScores: state.gameScores, gameTotalScore: totalScore }) })
-        .then(() => { document.getElementById('gameSyncStatus').textContent = '✅ 已同步分頁'; }).catch(() => {});
+        .then(() => { document.getElementById('gameSyncStatus').textContent = '✅ Synced'; }).catch(() => {});
     }
 
-    // ================= 教師後台 =================
-    function openTeacherModal() { document.getElementById('teacherModal').classList.remove('hidden'); document.getElementById('cfgGasUrl').value = state.config.gasUrl; document.getElementById('cfgKey').value = state.config.bridgeKey; document.getElementById('cfgExamTag').value = state.config.examTag; }
+    // ================= 教師後台（含刪除遊戲/口試成績） =================
+    function openTeacherModal() {
+      document.getElementById('teacherModal').classList.remove('hidden');
+      document.getElementById('cfgGasUrl').value = state.config.gasUrl;
+      document.getElementById('cfgKey').value = state.config.bridgeKey;
+      document.getElementById('cfgExamTag').value = state.config.examTag;
+      if (state.student) {
+        document.getElementById('delClass').value = state.student.cls;
+        document.getElementById('delSeat').value = state.student.seat;
+      }
+    }
     function closeTeacherModal() { document.getElementById('teacherModal').classList.add('hidden'); }
-    function unlockTeacher() { if (document.getElementById('teacherPin').value !== '1234') return alert('密碼錯誤'); document.getElementById('teacherAuthBox').classList.add('hidden'); document.getElementById('teacherPanel').classList.remove('hidden'); renderTeacherRecordsList(state.records); }
-    function renderTeacherRecordsList(records) { const el = document.getElementById('teacherRecordsList'); el.innerHTML = records.length ? records.map(r => `<div class="p-2.5 flex justify-between text-xs"><span>${r.cls}班 ${r.seatNo}號 ${r.studentName}</span><b>${r.totalScore} 分</b></div>`).join('') : '<div class="p-3 text-xs text-slate-400">無紀錄</div>'; }
-    function saveTeacherConfig() { state.config.gasUrl = document.getElementById('cfgGasUrl').value.trim(); state.config.bridgeKey = document.getElementById('cfgKey').value.trim(); state.config.examTag = document.getElementById('cfgExamTag').value.trim(); saveState(); alert('設定已儲存'); }
-    function exportRecordsCsv() { const rows = [['時間','班級','座號','姓名','總分']].concat(state.records.map(r => [r.time, r.cls, r.seatNo, r.studentName, r.totalScore])); const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(['\uFEFF' + rows.map(r => r.join(',')).join('\n')], { type: 'text/csv;charset=utf-8;' })); a.download = 'g5_oral_scores.csv'; a.click(); }
+    function unlockTeacher() {
+      if (document.getElementById('teacherPin').value !== '1234') return alert('密碼錯誤 / Wrong PIN');
+      document.getElementById('teacherAuthBox').classList.add('hidden');
+      document.getElementById('teacherPanel').classList.remove('hidden');
+      renderTeacherRecordsList(state.records);
+    }
+
+    function deleteStudentGameScore() {
+      const cls = document.getElementById('delClass').value.trim();
+      const seat = Number(document.getElementById('delSeat').value);
+      if (!cls || !seat) return alert('請輸入班級與座號');
+      const k = getStudentKey(cls, seat);
+      if (state.studentProfiles[k]) {
+        state.studentProfiles[k].gameScores = {};
+        state.studentProfiles[k].completedLevels = [];
+        state.studentProfiles[k].gameTotalScore = 0;
+      }
+      if (state.student && getStudentKey(state.student.cls, state.student.seat) === k) {
+        state.gameScores = {}; state.completedLevels = []; state.gameTotalScore = 0;
+        renderLobby();
+      }
+      saveState();
+      if (state.config.gasUrl) {
+        fetch(state.config.gasUrl, {
+          method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({ key: state.config.bridgeKey, action: 'resetGameProgress', cls, seatNo: seat })
+        }).catch(() => {});
+      }
+      alert(`已刪除 ${cls}班 ${seat}號 的遊戲成績（本機與同步請求已送出）。`);
+    }
+
+    function deleteStudentOralScore() {
+      const cls = document.getElementById('delClass').value.trim();
+      const seat = Number(document.getElementById('delSeat').value);
+      if (!cls || !seat) return alert('請輸入班級與座號');
+      const k = getStudentKey(cls, seat);
+      if (state.studentProfiles[k]) {
+        state.studentProfiles[k].oralScore = null;
+        state.studentProfiles[k].oralUnlocked = false;
+      }
+      state.records = state.records.filter(r => !(String(r.cls).trim() === cls && Number(r.seatNo) === seat));
+      if (state.student && getStudentKey(state.student.cls, state.student.seat) === k) {
+        state.oralScore = null; state.oralUnlocked = false;
+        renderLobby();
+      }
+      saveState();
+      renderTeacherRecordsList(state.records);
+      if (state.config.gasUrl) {
+        fetch(state.config.gasUrl, {
+          method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({ key: state.config.bridgeKey, action: 'resetOralScore', cls, seatNo: seat, col: '期末考口試' })
+        }).catch(() => {});
+      }
+      alert(`已刪除 ${cls}班 ${seat}號 的口試成績（本機與同步請求已送出）。`);
+    }
+
+    function renderTeacherRecordsList(records) {
+      const el = document.getElementById('teacherRecordsList');
+      el.innerHTML = records.length
+        ? records.map(r => `<div class="p-2.5 flex justify-between items-center text-xs"><span>${r.cls}班 ${r.seatNo}號 ${r.studentName}</span><b>${r.totalScore} 分</b></div>`).join('')
+        : '<div class="p-3 text-xs text-slate-400">無紀錄 / No records</div>';
+    }
+    function saveTeacherConfig() {
+      state.config.gasUrl = document.getElementById('cfgGasUrl').value.trim();
+      state.config.bridgeKey = document.getElementById('cfgKey').value.trim();
+      state.config.examTag = document.getElementById('cfgExamTag').value.trim();
+      saveState(); alert('設定已儲存 / Saved');
+    }
+    function exportRecordsCsv() {
+      const rows = [['時間','班級','座號','姓名','總分']].concat(state.records.map(r => [r.time, r.cls, r.seatNo, r.studentName, r.totalScore]));
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob(['\uFEFF' + rows.map(r => r.join(',')).join('\n')], { type: 'text/csv;charset=utf-8;' }));
+      a.download = 'g5_oral_scores.csv'; a.click();
+    }
     function clearLocalRecords() { state.records = []; saveState(); renderTeacherRecordsList([]); }
 
     loadState();
