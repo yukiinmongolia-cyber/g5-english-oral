@@ -51,7 +51,7 @@
     .rec-dot { animation: pulseDot 1s infinite; }
     #subwayCanvas {
       width: 100%;
-      height: 440px;
+      height: 420px;
       display: block;
       border-radius: 1rem;
       background: #0f172a;
@@ -61,7 +61,6 @@
   </style>
 </head>
 <body class="text-slate-800">
-  <!-- 運動場頂部計分板 -->
   <header class="sticky top-0 z-30 stadium-banner text-white shadow-lg">
     <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
       <div class="flex items-center gap-3">
@@ -82,15 +81,15 @@
   </header>
 
   <main class="max-w-6xl mx-auto px-4 py-6 space-y-6">
-    <!-- 登入卡：只需班級＋座號 -->
+    <!-- 登入卡 -->
     <section id="loginCard" class="track-card p-6 max-w-md mx-auto">
       <h2 class="text-xl font-black text-emerald-900 mb-1">🏃 選手檢錄 · Player Check-in</h2>
       <p class="text-sm text-slate-600 mb-4">
         只需輸入<b>班級</b>與<b>座號</b>即可進入（Class &amp; Seat No. only）。老師在 U 欄填入成績後重登，即可解鎖關卡 10。
       </p>
       <div class="grid grid-cols-2 gap-3 mb-4">
-        <input id="inpClass" type="text" placeholder="班級 Class (e.g. 501)" class="border rounded-xl px-3 py-2.5 text-base" />
-        <input id="inpSeat" type="number" min="1" max="60" placeholder="座號 Seat (e.g. 5)" class="border rounded-xl px-3 py-2.5 text-base" />
+        <input id="inpClass" type="text" placeholder="班級 Class (e.g. 506)" class="border rounded-xl px-3 py-2.5 text-base" />
+        <input id="inpSeat" type="number" min="1" max="60" placeholder="座號 Seat (e.g. 3)" class="border rounded-xl px-3 py-2.5 text-base" />
       </div>
       <button onclick="loginStudent()" class="w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-black text-base btn-pop">
         站上起跑線 · Start
@@ -115,16 +114,12 @@
           </div>
         </div>
         <div class="flex flex-wrap items-center gap-2.5 w-full lg:w-auto justify-end">
-          <button onclick="retryPendingSync()" class="px-3.5 py-2.5 rounded-xl bg-white/20 hover:bg-white/30 text-white text-sm font-bold btn-pop">
-            補送 · Sync
-          </button>
-          <button onclick="openOralSection()" class="px-6 py-3 rounded-2xl bg-yellow-300 hover:bg-yellow-200 text-slate-950 text-base font-black btn-pop">
-            開始口說 · Start Oral →
-          </button>
+          <button onclick="retryPendingSync()" class="px-3.5 py-2.5 rounded-xl bg-white/20 hover:bg-white/30 text-white text-sm font-bold btn-pop">補送 · Sync</button>
+          <button onclick="openOralSection()" class="px-6 py-3 rounded-2xl bg-yellow-300 hover:bg-yellow-200 text-slate-950 text-base font-black btn-pop">開始口說 · Start Oral →</button>
         </div>
       </div>
 
-      <!-- 運動場數據列 -->
+      <!-- 數據列 -->
       <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
         <div class="track-card p-4">
           <div class="text-xs text-slate-500">關卡總分 · Game Total</div>
@@ -152,21 +147,14 @@
 
       <!-- 分頁籤 -->
       <div class="flex flex-wrap gap-2">
-        <button onclick="switchTab('levels')" class="px-4 py-2.5 rounded-xl bg-emerald-700 text-white font-bold btn-pop">
-          🏟️ 10 道關卡 · Levels
-        </button>
-        <button onclick="switchTab('shop')" class="px-4 py-2.5 rounded-xl bg-amber-400 text-slate-950 font-extrabold btn-pop">
-          🎟️ 活動券商店 · Ticket Shop
-        </button>
-        <button onclick="switchTab('subway')" class="px-4 py-2.5 rounded-xl bg-sky-600 text-white font-bold btn-pop">
-          🚇 地鐵跑酷 · Subway Run (Canvas)
-        </button>
+        <button onclick="switchTab('levels')" class="px-4 py-2.5 rounded-xl bg-emerald-700 text-white font-bold btn-pop">🏟️ 10 道關卡 · Levels</button>
+        <button onclick="switchTab('shop')" class="px-4 py-2.5 rounded-xl bg-amber-400 text-slate-950 font-extrabold btn-pop">🎟️ 活動券商店 · Ticket Shop</button>
+        <button onclick="switchTab('subway')" class="px-4 py-2.5 rounded-xl bg-sky-600 text-white font-bold btn-pop">🚇 地鐵跑酷 · Subway Run (Canvas)</button>
       </div>
 
-      <!-- 分頁 1：10 道跑道關卡 -->
+      <!-- 分頁 1：10 道關卡 -->
       <div id="viewLevels" class="space-y-4">
         <div id="levelsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3"></div>
-        <div id="levelStage" class="track-card p-6 hidden"></div>
       </div>
 
       <!-- 分頁 2：活動券商店 -->
@@ -174,39 +162,29 @@
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div>
             <h2 class="text-xl font-black text-emerald-900">🎟️ 活動券商店 · Free Time Ticket Shop</h2>
-            <p class="text-sm text-slate-600">
-              用金幣買活動券；蒐集 <b>5 種不同券</b>可兌換 1 張跑酷入場券。(Buy tickets with coins; collect <b>5 different types</b> for 1 Subway Pass.)
-            </p>
+            <p class="text-sm text-slate-600">用金幣買活動券；蒐集 <b>5 種不同券</b>可兌換 1 張跑酷入場券。</p>
           </div>
-          <button onclick="exchangeSubwayPass()" class="px-4 py-2.5 rounded-xl bg-rose-600 text-white font-black btn-pop">
-            🚇 兌換入場券 · Redeem Pass
-          </button>
+          <button onclick="exchangeSubwayPass()" class="px-4 py-2.5 rounded-xl bg-rose-600 text-white font-black btn-pop">🚇 兌換入場券 · Redeem Pass</button>
         </div>
         <div id="ticketShopGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3"></div>
       </div>
 
-      <!-- 分頁 3：地鐵跑酷額外關卡（Canvas 60fps 透視跑道引擎） -->
+      <!-- 分頁 3：地鐵跑酷 -->
       <div id="viewSubway" class="hidden track-card p-6 space-y-4">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div>
             <h2 class="text-xl font-black text-sky-900">🚇 地鐵跑酷 · Subway Word Run</h2>
-            <p class="text-sm text-slate-600">
-              <code>←/→</code> 切道、<code>↑/W</code> 跳躍、<code>↓/S</code> 滑行，衝向目標單字！(Switch lanes, jump over trains, slide under signs.)
-            </p>
+            <p class="text-sm text-slate-600"><code>←/→</code> 切道、<code>↑/W</code> 跳躍、<code>↓/S</code> 滑行，衝向目標單字！</p>
           </div>
           <div class="flex flex-wrap items-center gap-2">
             <label class="inline-flex items-center gap-1.5 text-xs font-bold bg-slate-100 px-3 py-1.5 rounded-xl cursor-pointer">
-              <input id="subwayFreePlay" type="checkbox" class="rounded" /> 免費試玩 / Free Play
+              <input id="subwayFreePlay" type="checkbox" checked class="rounded" /> 免費試玩 / Free Play
             </label>
             <button onclick="speakCurrentSubwayTarget()" class="px-3 py-1.5 rounded-xl bg-amber-200 text-amber-950 text-xs font-bold btn-pop">🔊 Listen</button>
-            <button onclick="startSubwayRun()" class="px-4 py-2 rounded-xl bg-sky-600 text-white font-black btn-pop">
-              開跑 · Start Run
-            </button>
+            <button onclick="startSubwayRun()" class="px-4 py-2 rounded-xl bg-sky-600 text-white font-black btn-pop">開跑 · Start Run</button>
           </div>
         </div>
-
-        <canvas id="subwayCanvas" width="960" height="440"></canvas>
-
+        <canvas id="subwayCanvas" width="960" height="420"></canvas>
         <div class="grid grid-cols-4 gap-2">
           <button onclick="subwayMoveLane(-1)" class="py-3 rounded-xl bg-slate-800 text-white font-black btn-pop">⬅️ Left</button>
           <button onclick="subwayJump()" class="py-3 rounded-xl bg-emerald-600 text-white font-black btn-pop">⬆️ Jump</button>
@@ -215,24 +193,33 @@
         </div>
       </div>
 
-      <!-- 口說認證區（10 題） -->
+      <!-- 口說認證區 -->
       <div id="viewOral" class="hidden track-card p-6 space-y-5">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div>
             <h2 class="text-xl font-black text-emerald-900">🎤 10 題口說認證 · 10-Question Oral Exam</h2>
-            <p class="text-sm text-slate-600">滿分 100（每題 10 分），60 分以上解鎖關卡 10。若現場考完由老師填 U 欄，重登即可解鎖。</p>
+            <p class="text-sm text-slate-600">滿分 100（每題 10 分），60 分以上解鎖關卡 10。</p>
           </div>
           <div class="flex gap-2">
             <button onclick="switchTab('levels')" class="px-3 py-1.5 rounded-xl bg-slate-200 text-slate-800 text-xs font-bold">回關卡 · Back</button>
             <button onclick="startOralExam()" class="px-4 py-2 rounded-xl bg-emerald-600 text-white font-bold btn-pop">開始 · Start</button>
           </div>
         </div>
-        <div id="oralStage" class="border-2 border-dashed border-emerald-200 rounded-2xl p-6 text-center text-slate-500">
-          按「開始 · Start」進入 10 題口說測驗。
-        </div>
+        <div id="oralStage" class="border-2 border-dashed border-emerald-200 rounded-2xl p-6 text-center text-slate-500">按「開始 · Start」進入 10 題口說測驗。</div>
       </div>
     </section>
   </main>
+
+  <!-- 關卡作答彈窗（點關卡後直接跳出，不再跑到最下面） -->
+  <div id="levelModal" class="fixed inset-0 z-50 hidden bg-black/60 flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-2xl w-full p-6 space-y-4 shadow-2xl border-4 border-emerald-400">
+      <div class="flex items-center justify-between">
+        <div id="levelModalTitle" class="text-lg font-black text-emerald-900">關卡作答</div>
+        <button onclick="closeLevelModal()" class="text-slate-400 hover:text-slate-800 text-2xl font-bold">✕</button>
+      </div>
+      <div id="levelStage" class="space-y-4"></div>
+    </div>
+  </div>
 
   <!-- 教師後台 Modal -->
   <div id="teacherModal" class="fixed inset-0 z-50 hidden bg-black/50 flex items-center justify-center p-4">
@@ -259,23 +246,17 @@
             </div>
           </div>
         </div>
-
         <div class="p-4 rounded-2xl bg-rose-50 border border-rose-200 space-y-3">
-          <div class="text-sm font-black text-rose-900">🗑️ 刪除學生試玩 / 測驗成績 (Delete Student Scores)</div>
+          <div class="text-sm font-black text-rose-900">🗑️ 刪除學生試玩 / 測驗成績</div>
           <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
-            <input id="delClass" type="text" placeholder="班級 (如 501)" class="border rounded-xl px-3 py-2 text-sm bg-white" />
-            <input id="delSeat" type="number" min="1" max="60" placeholder="座號 (如 5)" class="border rounded-xl px-3 py-2 text-sm bg-white" />
-            <button onclick="deleteStudentGameScore()" class="px-3 py-2 rounded-xl bg-amber-500 text-slate-950 font-black text-xs btn-pop">
-              刪遊戲成績 · Del Game
-            </button>
-            <button onclick="deleteStudentOralScore()" class="px-3 py-2 rounded-xl bg-rose-600 text-white font-black text-xs btn-pop">
-              刪口試成績 · Del Oral
-            </button>
+            <input id="delClass" type="text" placeholder="班級" class="border rounded-xl px-3 py-2 text-sm bg-white" />
+            <input id="delSeat" type="number" min="1" max="60" placeholder="座號" class="border rounded-xl px-3 py-2 text-sm bg-white" />
+            <button onclick="deleteStudentGameScore()" class="px-3 py-2 rounded-xl bg-amber-500 text-slate-950 font-black text-xs btn-pop">刪遊戲成績</button>
+            <button onclick="deleteStudentOralScore()" class="px-3 py-2 rounded-xl bg-rose-600 text-white font-black text-xs btn-pop">刪口試成績</button>
           </div>
         </div>
-
         <div class="flex flex-wrap gap-2">
-          <button onclick="saveTeacherConfig()" class="px-4 py-2 rounded-xl bg-emerald-600 text-white font-bold text-sm">儲存 · Save</button>
+          <button onclick="saveTeacherConfig()" class="px-4 py-2 rounded-xl bg-emerald-600 text-white font-bold text-sm">儲存</button>
           <button onclick="exportRecordsCsv()" class="px-4 py-2 rounded-xl bg-sky-600 text-white font-bold text-sm">匯出 CSV</button>
           <button onclick="clearLocalRecords()" class="px-4 py-2 rounded-xl bg-slate-200 text-slate-800 font-bold text-sm">清空本機紀錄</button>
         </div>
@@ -287,7 +268,6 @@
   <script>
     const PASS_ORAL_SCORE = 60;
     const SUBWAY_TICKET_GOAL = 5;
-
     const DEFAULT_CONFIG = {
       gasUrl: 'https://script.google.com/macros/s/AKfycbyY8mbYd5pLq6LFYiWuzPOrRTdLU6PhjESQj-AcZ_doa5_z_iKu5mBSc98UrIbGFkDaVA/exec',
       bridgeKey: 'yuki1997',
@@ -298,7 +278,6 @@
       'coin','oil','point','soil','boy','joy','soybeans','toy',
       'bounce','cloud','house','shout','clown','crowd','owl','shower'
     ];
-
     const FREE_TIME_ACTS = [
       { id: 'jog', label: 'go jogging', third: 'goes jogging', emoji: '🏃', price: 20 },
       { id: 'music', label: 'listen to music', third: 'listens to music', emoji: '🎧', price: 20 },
@@ -307,7 +286,6 @@
       { id: 'study', label: 'study English', third: 'studies English', emoji: '📚', price: 25 },
       { id: 'web', label: 'surf the Internet', third: 'surfs the Internet', emoji: '💻', price: 30 }
     ];
-
     const ROUTINE_ACTS = [
       { id: 'wakeup', label: 'get up', third: 'gets up', time: '6:30 a.m.', emoji: '⏰' },
       { id: 'school', label: 'go to school', third: 'goes to school', time: '7:30 a.m.', emoji: '🏫' },
@@ -317,7 +295,6 @@
       { id: 'shower', label: 'take a shower', third: 'takes a shower', time: '8:00 p.m.', emoji: '🚿' },
       { id: 'bed', label: 'go to bed', third: 'goes to bed', time: '9:30 p.m.', emoji: '🛏️' }
     ];
-
     const LEVELS = [
       { id: 1, title: '聽音選活動 · Listen', skills: '🎧 聽力', art: '🎧' },
       { id: 2, title: '活動配對 · Match', skills: '🔗 配對', art: '🔗' },
@@ -345,25 +322,28 @@
       }
       return a;
     }
-
+    function buildMcqOptions(correctItem, pool, getKey, getLabel, count = 4) {
+      const distractors = shuffle(pool.filter(x => getKey(x) !== getKey(correctItem))).slice(0, count - 1);
+      return shuffle([correctItem, ...distractors]).map(x => ({
+        label: getLabel(x),
+        ok: getKey(x) === getKey(correctItem)
+      }));
+    }
     function loadState() {
       try {
-        const saved = JSON.parse(localStorage.getItem('g5_stadium_state_v4') || '{}');
+        const saved = JSON.parse(localStorage.getItem('g5_stadium_state_v5') || '{}');
         state = { ...state, ...saved, config: { ...DEFAULT_CONFIG, ...(saved.config || {}) } };
       } catch (e) {}
     }
-    function saveState() { localStorage.setItem('g5_stadium_state_v4', JSON.stringify(state)); }
-
+    function saveState() { localStorage.setItem('g5_stadium_state_v5', JSON.stringify(state)); }
     function speakText(text) {
       if (!('speechSynthesis' in window)) return;
       window.speechSynthesis.cancel();
       const u = new SpeechSynthesisUtterance(String(text || '').replace(/'/g, ''));
-      u.lang = 'en-US'; u.rate = 0.92;
+      u.lang = 'en-US'; u.rate = 0.9;
       window.speechSynthesis.speak(u);
     }
-
     function getStudentKey(cls, seat) { return `${String(cls).trim()}_${Number(seat)}`; }
-
     function persistCurrentStudentProfile() {
       if (!state.student) return;
       const total = Object.values(state.gameScores || {}).reduce((a, b) => a + Number(b || 0), 0);
@@ -380,7 +360,7 @@
     async function loginStudent() {
       const cls = document.getElementById('inpClass').value.trim();
       const seat = Number(document.getElementById('inpSeat').value);
-      if (!cls || !seat) return alert('請輸入班級與座號 / Enter class & seat number!');
+      if (!cls || !seat) return alert('請輸入班級與座號！');
       const prof = state.studentProfiles[getStudentKey(cls, seat)];
       state.student = { cls, seat, name: (prof && prof.name) || `${seat}號` };
       if (prof) {
@@ -401,20 +381,6 @@
           if (rosterData && Array.isArray(rosterData.rows)) {
             const found = rosterData.rows.find(r => Number(r.no) === seat);
             if (found && found.name) state.student.name = found.name;
-          }
-          const gpRes = await fetch(`${url}${sep}action=getGameProgress&key=${key}&cls=${encodeURIComponent(cls)}&seatNo=${seat}`);
-          const gpData = await gpRes.json();
-          if (gpData && gpData.ok) {
-            const rawScores = gpData.gameScores ?? gpData.scores;
-            if (rawScores && typeof rawScores === 'object') {
-              const merged = { ...(state.gameScores || {}) }, done = new Set(state.completedLevels || []);
-              Object.keys(rawScores).forEach(k => {
-                const lv = Number(k), val = Number(rawScores[k] || 0);
-                merged[lv] = Math.max(Number(merged[lv] || 0), val);
-                if (val > 0) done.add(lv);
-              });
-              state.gameScores = merged; state.completedLevels = Array.from(done);
-            }
           }
           const oralRes = await fetch(`${url}${sep}action=checkOralUnlock&key=${key}&cls=${encodeURIComponent(cls)}&seatNo=${seat}`);
           const oralData = await oralRes.json();
@@ -463,11 +429,11 @@
         const el = document.getElementById('view' + t[0].toUpperCase() + t.slice(1));
         if (el) el.classList.toggle('hidden', t !== tab);
       });
-      if (tab === 'subway') drawSubwayIdle();
+      if (tab === 'subway') drawSubwayScene();
     }
     function openOralSection() { switchTab('oral'); startOralExam(); }
 
-    // ================= 10 道多題庫關卡 =================
+    // ================= 10 道關卡（彈窗作答 + 自動播音 + 對錯回饋） =================
     function renderLevelsGrid() {
       const grid = document.getElementById('levelsGrid');
       grid.innerHTML = LEVELS.map(lv => {
@@ -481,74 +447,221 @@
         </button>`;
       }).join('');
     }
-    let lvQueue = [], lvIdx = 0, lvCorrect = 0, lvIdActive = 1, matchPicked = null, matchPaired = 0, matchTotal = 4;
+    function closeLevelModal() { document.getElementById('levelModal').classList.add('hidden'); }
+
+    let lvQueue = [], lvIdx = 0, lvCorrect = 0, lvIdActive = 1, matchPicked = null, matchPaired = 0, matchTotal = 4, answeredThisQ = false;
+
     function finishMultiLevel(id, earned) {
       const prev = Number((state.gameScores && state.gameScores[id]) || 0);
       state.gameScores[id] = Math.max(prev, earned);
       if (!state.completedLevels.includes(id)) state.completedLevels.push(id);
       state.coins += earned; persistCurrentStudentProfile(); renderLobby(); syncGameScoreToSheet(id, earned, state.gameTotalScore);
-      document.getElementById('levelStage').innerHTML = `<div class="text-center space-y-3 py-4"><div class="text-4xl">🏆</div><h4 class="text-xl font-black text-emerald-800">第 ${id} 關完成！+${earned} 分 / +${earned} 🪙</h4><button onclick="openLevel(${id})" class="px-4 py-2 rounded-xl bg-emerald-600 text-white font-bold btn-pop">換新題目 · Play Again</button></div>`;
+      document.getElementById('levelStage').innerHTML = `
+        <div class="text-center space-y-3 py-4">
+          <div class="text-5xl">🏆</div>
+          <h4 class="text-2xl font-black text-emerald-800">第 ${id} 關完成！+${earned} 分 / +${earned} 🪙</h4>
+          <div class="flex justify-center gap-2">
+            <button onclick="openLevel(${id})" class="px-4 py-2 rounded-xl bg-emerald-600 text-white font-bold btn-pop">換新題目 · Play Again</button>
+            <button onclick="closeLevelModal()" class="px-4 py-2 rounded-xl bg-slate-200 text-slate-800 font-bold btn-pop">關閉</button>
+          </div>
+        </div>`;
     }
+
     function openLevel(id) {
       if (id === 10 && !state.oralUnlocked) return alert('第 10 關需口試達 60 分或由老師填 U 欄後重登解鎖！');
       lvIdActive = id; lvIdx = 0; lvCorrect = 0;
-      document.getElementById('levelStage').classList.remove('hidden');
+      const lvMeta = LEVELS.find(x => x.id === id);
+      document.getElementById('levelModalTitle').textContent = `Lv.${id} ${lvMeta.title}`;
+      document.getElementById('levelModal').classList.remove('hidden');
+
       if (id === 1) {
-        lvQueue = shuffle(FREE_TIME_ACTS).slice(0, 5).map(t => ({ kind: 'mcq', art: t.emoji, prompt: 'Listen and choose:', speak: `She ${t.third} in her free time.`, opts: shuffle(FREE_TIME_ACTS).slice(0, 4).map(x => ({ label: `${x.emoji} ${x.label}`, ok: x.id === t.id })) }));
+        // 聽音選活動：不顯示答案圖示，進題自動播音，選項必含正解
+        lvQueue = shuffle(FREE_TIME_ACTS).slice(0, 5).map(t => ({
+          kind: 'mcq', art: '🎧', prompt: 'Listen carefully and choose the activity:',
+          speak: `She ${t.third} in her free time.`,
+          answerText: t.label,
+          opts: buildMcqOptions(t, FREE_TIME_ACTS, x => x.id, x => x.label, 4)
+        }));
         renderMcqLevel();
       } else if (id === 2) {
-        const pairs = shuffle(FREE_TIME_ACTS).slice(0, 4); matchPicked = null; matchPaired = 0; matchTotal = pairs.length;
-        document.getElementById('levelStage').innerHTML = `<h3 class="text-lg font-black mb-3">🔗 第 2 關：活動配對</h3><div class="grid grid-cols-2 gap-4"><div class="space-y-2">${shuffle(pairs).map(p => `<button onclick="pickPair('L','${p.id}',this)" class="w-full p-3 rounded-xl border-2 font-bold">${p.emoji} ${p.label}</button>`).join('')}</div><div class="space-y-2">${shuffle(pairs).map(p => `<button onclick="pickPair('R','${p.id}',this)" class="w-full p-3 rounded-xl border-2 font-bold">${p.third}</button>`).join('')}</div></div>`;
+        const pairs = shuffle(FREE_TIME_ACTS).slice(0, 4);
+        matchPicked = null; matchPaired = 0; matchTotal = pairs.length;
+        document.getElementById('levelStage').innerHTML = `
+          <p class="text-sm text-slate-600">先點左邊原形動詞，再點右邊對應的三單動詞（共 4 組）。</p>
+          <div id="matchFeedback" class="text-sm font-bold text-sky-700 min-h-[20px]"></div>
+          <div class="grid grid-cols-2 gap-4">
+            <div class="space-y-2">${shuffle(pairs).map(p => `<button onclick="pickPair('L','${p.id}',this)" class="w-full p-3 rounded-xl border-2 font-bold text-left">${p.label}</button>`).join('')}</div>
+            <div class="space-y-2">${shuffle(pairs).map(p => `<button onclick="pickPair('R','${p.id}',this)" class="w-full p-3 rounded-xl border-2 font-bold text-left">${p.third}</button>`).join('')}</div>
+          </div>`;
       } else if (id === 3) {
-        lvQueue = shuffle(PHONICS_WORDS).slice(0, 5).map(w => ({ kind: 'mcq', art: '🔍', prompt: `Find "${w}"`, speak: w, opts: shuffle(PHONICS_WORDS).slice(0, 4).map(x => ({ label: x, ok: x === w })) }));
+        lvQueue = shuffle(PHONICS_WORDS).slice(0, 5).map(w => ({
+          kind: 'mcq', art: '🔍', prompt: `Find the word: "${w}"`,
+          speak: w, answerText: w,
+          opts: buildMcqOptions(w, PHONICS_WORDS, x => x, x => x, 4)
+        }));
         renderMcqLevel();
       } else if (id === 4) {
         const pool = ['coin','oil','point','soil','boy','joy','soybeans','toy'];
-        lvQueue = shuffle(pool).slice(0, 5).map(w => ({ kind: 'mcq', art: '🪙', prompt: 'oi / oy sound:', speak: w, opts: shuffle(pool).slice(0, 4).map(x => ({ label: x, ok: x === w })) }));
+        lvQueue = shuffle(pool).slice(0, 5).map(w => ({
+          kind: 'mcq', art: '🪙', prompt: 'Listen to the oi / oy sound:',
+          speak: w, answerText: w,
+          opts: buildMcqOptions(w, pool, x => x, x => x, 4)
+        }));
         renderMcqLevel();
       } else if (id === 5) {
         const pool = ['bounce','cloud','house','shout','clown','crowd','owl','shower'];
         lvQueue = shuffle(pool).slice(0, 5).map(w => ({ kind: 'spell', art: '☁️', word: w }));
         renderSpellLevel();
       } else if (id === 6) {
-        const bank = [{ sub: 'He', base: 'go jogging', ans: 'goes jogging', wrong: 'go jogging' }, { sub: 'She', base: 'listen to music', ans: 'listens to music', wrong: 'listen to music' }, { sub: 'He', base: 'study English', ans: 'studies English', wrong: 'study English' }, { sub: 'She', base: 'do her homework', ans: 'does her homework', wrong: 'do her homework' }, { sub: 'He', base: 'have lunch', ans: 'has lunch', wrong: 'have lunch' }];
-        lvQueue = shuffle(bank).map(b => ({ kind: 'mcq', art: '🧩', prompt: `${b.sub} + (${b.base})`, speak: `${b.sub} ${b.ans}.`, opts: shuffle([{ label: b.ans, ok: true }, { label: b.wrong, ok: false }]) }));
+        const bank = [
+          { sub: 'He', base: 'go jogging', ans: 'goes jogging', wrong: 'go jogging' },
+          { sub: 'She', base: 'listen to music', ans: 'listens to music', wrong: 'listen to music' },
+          { sub: 'He', base: 'study English', ans: 'studies English', wrong: 'study English' },
+          { sub: 'She', base: 'do her homework', ans: 'does her homework', wrong: 'do her homework' },
+          { sub: 'He', base: 'have lunch', ans: 'has lunch', wrong: 'have lunch' }
+        ];
+        lvQueue = shuffle(bank).map(b => ({
+          kind: 'mcq', art: '🧩', prompt: `${b.sub} + (${b.base}) →`,
+          speak: `${b.sub} ${b.ans}.`, answerText: b.ans,
+          opts: shuffle([{ label: b.ans, ok: true }, { label: b.wrong, ok: false }])
+        }));
         renderMcqLevel();
       } else if (id === 7) {
-        lvQueue = shuffle(ROUTINE_ACTS).slice(0, 5).map(r => ({ kind: 'mcq', art: r.emoji, prompt: `What time does she ${r.label.replace('my ', 'her ')}?`, speak: `She ${r.third} at ${r.time}.`, opts: shuffle(ROUTINE_ACTS).slice(0, 4).map(x => ({ label: x.time, ok: x.time === r.time })) }));
+        lvQueue = shuffle(ROUTINE_ACTS).slice(0, 5).map(r => ({
+          kind: 'mcq', art: r.emoji, prompt: `What time does she ${r.label.replace('my ', 'her ')}?`,
+          speak: `She ${r.third} at ${r.time}.`, answerText: r.time,
+          opts: buildMcqOptions(r, ROUTINE_ACTS, x => x.time, x => x.time, 4)
+        }));
         renderMcqLevel();
       } else if (id === 8) {
-        const bank = [{ art: '🚲', text: 'Tom rides a bike in his free time.', q: 'What does Tom do?', ans: 'ride a bike', opts: ['ride a bike', 'go to bed', 'take a shower'] }, { art: '🏫', text: 'Amy goes to school at 7:30 a.m.', q: 'When?', ans: 'at 7:30 a.m.', opts: ['at 7:30 a.m.', 'at 9:30 p.m.', 'by bus'] }, { art: '🚌', text: 'I go to school by bus.', q: 'How?', ans: 'by bus', opts: ['by bus', 'from Taiwan', 'at 6:30 a.m.'] }];
-        lvQueue = shuffle(bank).map(b => ({ kind: 'mcq', art: b.art, prompt: `${b.text} — ${b.q}`, speak: b.text, opts: shuffle(b.opts).map(o => ({ label: o, ok: o === b.ans })) }));
+        const bank = [
+          { art: '🚲', text: 'Tom rides a bike in his free time.', q: 'What does Tom do?', ans: 'ride a bike', opts: ['ride a bike', 'go to bed', 'take a shower'] },
+          { art: '🏫', text: 'Amy goes to school at 7:30 a.m.', q: 'When does Amy go to school?', ans: 'at 7:30 a.m.', opts: ['at 7:30 a.m.', 'at 9:30 p.m.', 'by bus'] },
+          { art: '🚌', text: 'I go to school by bus.', q: 'How do I go to school?', ans: 'by bus', opts: ['by bus', 'from Taiwan', 'at 6:30 a.m.'] }
+        ];
+        lvQueue = shuffle(bank).map(b => ({
+          kind: 'mcq', art: b.art, prompt: `${b.text} — ${b.q}`,
+          speak: b.text, answerText: b.ans,
+          opts: shuffle(b.opts).map(o => ({ label: o, ok: o === b.ans }))
+        }));
         renderMcqLevel();
       } else if (id === 9) {
-        const bank = [{ say: 'I am from Taiwan.', ans: 'from' }, { say: 'I go to school by bus.', ans: 'by' }, { say: 'I get up at six thirty.', ans: 'at' }];
+        const bank = [
+          { say: 'I am from Taiwan.', ans: 'from' },
+          { say: 'I go to school by bus.', ans: 'by' },
+          { say: 'I get up at six thirty.', ans: 'at' }
+        ];
         lvQueue = shuffle(bank).map(b => ({ kind: 'spell', art: '🚌', word: b.ans, say: b.say }));
         renderSpellLevel();
       } else {
-        const bank = [{ q: 'What do you do in your free time?', ans: 'I ride a bike.', opts: ['I ride a bike.', 'I am 10.'] }, { q: 'Where are you from?', ans: 'I am from Taiwan.', opts: ['I am from Taiwan.', 'At 7:30.'] }, { q: 'How do you go to school?', ans: 'By bus.', opts: ['By bus.', 'Yes, I do.'] }];
-        lvQueue = shuffle(bank).map(b => ({ kind: 'mcq', art: '⚔️', prompt: b.q, speak: b.q, opts: shuffle(b.opts).map(o => ({ label: o, ok: o === b.ans })) }));
+        const bank = [
+          { q: 'What do you do in your free time?', ans: 'I ride a bike.', opts: ['I ride a bike.', 'I am 10.'] },
+          { q: 'Where are you from?', ans: 'I am from Taiwan.', opts: ['I am from Taiwan.', 'At 7:30.'] },
+          { q: 'How do you go to school?', ans: 'By bus.', opts: ['By bus.', 'Yes, I do.'] }
+        ];
+        lvQueue = shuffle(bank).map(b => ({
+          kind: 'mcq', art: '⚔️', prompt: b.q, speak: b.q, answerText: b.ans,
+          opts: shuffle(b.opts).map(o => ({ label: o, ok: o === b.ans }))
+        }));
         renderMcqLevel();
       }
     }
+
     function pickPair(side, id, btn) {
-      if (side === 'L') { matchPicked = { id, btn }; btn.classList.add('border-emerald-600', 'bg-emerald-50'); }
-      else if (matchPicked) {
-        if (matchPicked.id === id) { btn.classList.add('border-emerald-600', 'bg-emerald-100'); matchPicked.btn.disabled = true; btn.disabled = true; matchPaired++; if (matchPaired >= matchTotal) finishMultiLevel(2, 20); }
-        else matchPicked.btn.classList.remove('border-emerald-600', 'bg-emerald-50');
+      const fb = document.getElementById('matchFeedback');
+      if (side === 'L') {
+        matchPicked = { id, btn };
+        btn.classList.add('border-emerald-600', 'bg-emerald-50');
+      } else if (matchPicked) {
+        if (matchPicked.id === id) {
+          btn.classList.add('border-emerald-600', 'bg-emerald-100');
+          matchPicked.btn.disabled = true; btn.disabled = true;
+          matchPaired++;
+          fb.className = 'text-sm font-bold text-emerald-700';
+          fb.textContent = `✅ 配對成功 (${matchPaired}/${matchTotal})`;
+          if (matchPaired >= matchTotal) setTimeout(() => finishMultiLevel(2, 20), 600);
+        } else {
+          fb.className = 'text-sm font-bold text-rose-600';
+          fb.textContent = '❌ 配對不符，請再試一次！';
+          matchPicked.btn.classList.remove('border-emerald-600', 'bg-emerald-50');
+        }
         matchPicked = null;
       }
     }
+
     function renderMcqLevel() {
+      answeredThisQ = false;
       const q = lvQueue[lvIdx];
-      document.getElementById('levelStage').innerHTML = `<div class="flex items-center justify-between mb-3"><div class="flex items-center gap-3"><span class="text-4xl">${q.art}</span><h3 class="text-lg font-black">Lv.${lvIdActive} (${lvIdx + 1}/${lvQueue.length})</h3></div><button onclick="speakText('${q.speak.replace(/'/g, '')}')" class="px-3 py-1.5 rounded-xl bg-sky-100 text-sky-900 text-xs font-bold">🔊 Listen</button></div><p class="font-bold mb-4">${q.prompt}</p><div class="grid grid-cols-1 sm:grid-cols-2 gap-3">${q.opts.map(o => `<button onclick="answerMcq(${o.ok})" class="p-3.5 rounded-xl border-2 border-emerald-200 font-bold hover:bg-emerald-50">${o.label}</button>`).join('')}</div>`;
+      speakText(q.speak);
+      document.getElementById('levelStage').innerHTML = `
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-3"><span class="text-4xl">${q.art}</span><h3 class="text-lg font-black">第 ${lvIdx + 1} / ${lvQueue.length} 題</h3></div>
+          <button onclick="speakText('${q.speak.replace(/'/g, '')}')" class="px-3 py-1.5 rounded-xl bg-sky-100 text-sky-900 text-xs font-bold">🔊 再聽一次</button>
+        </div>
+        <p class="font-bold text-slate-900">${q.prompt}</p>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          ${q.opts.map((o, idx) => `<button id="mcqBtn_${idx}" onclick="answerMcq(${o.ok}, '${o.label.replace(/'/g, '')}', '${q.answerText.replace(/'/g, '')}', ${idx})" class="p-3.5 rounded-xl border-2 border-emerald-200 font-bold hover:bg-emerald-50 text-left">${o.label}</button>`).join('')}
+        </div>
+        <div id="mcqFeedback" class="p-3 rounded-xl hidden text-sm font-bold"></div>
+      `;
     }
-    function answerMcq(ok) { if (ok) lvCorrect++; lvIdx++; if (lvIdx < lvQueue.length) renderMcqLevel(); else finishMultiLevel(lvIdActive, lvCorrect * 5); }
+
+    function answerMcq(ok, pickedLabel, correctLabel, idx) {
+      if (answeredThisQ) return;
+      answeredThisQ = true;
+      if (ok) lvCorrect++;
+      const fb = document.getElementById('mcqFeedback');
+      fb.classList.remove('hidden');
+      const btn = document.getElementById('mcqBtn_' + idx);
+      if (ok) {
+        btn.classList.add('bg-emerald-100', 'border-emerald-600');
+        fb.className = 'p-3 rounded-xl bg-emerald-50 text-emerald-800 text-sm font-bold';
+        fb.textContent = `✅ 答對了！(${pickedLabel})`;
+      } else {
+        btn.classList.add('bg-rose-100', 'border-rose-600');
+        fb.className = 'p-3 rounded-xl bg-rose-50 text-rose-800 text-sm font-bold';
+        fb.textContent = `❌ 答錯了！你選了「${pickedLabel}」，正確答案是「${correctLabel}」。`;
+      }
+      setTimeout(() => {
+        lvIdx++;
+        if (lvIdx < lvQueue.length) renderMcqLevel();
+        else finishMultiLevel(lvIdActive, lvCorrect * 5);
+      }, 1250);
+    }
+
     function renderSpellLevel() {
+      answeredThisQ = false;
       const q = lvQueue[lvIdx];
-      document.getElementById('levelStage').innerHTML = `<div class="flex items-center justify-between mb-3"><div class="flex items-center gap-3"><span class="text-4xl">${q.art}</span><h3 class="text-lg font-black">Lv.${lvIdActive} Spell (${lvIdx + 1}/${lvQueue.length})</h3></div><button onclick="speakText('${(q.say || q.word).replace(/'/g, '')}')" class="px-3 py-1.5 rounded-xl bg-sky-100 text-sky-900 text-xs font-bold">🔊 Listen</button></div><div class="flex gap-2 max-w-md"><input id="lvSpellInp" type="text" placeholder="Type word" class="border rounded-xl px-3 py-2 flex-1" /><button onclick="answerSpell('${q.word}')" class="px-4 py-2 rounded-xl bg-emerald-600 text-white font-bold">Submit</button></div>`;
+      speakText(q.say || q.word);
+      document.getElementById('levelStage').innerHTML = `
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-3"><span class="text-4xl">${q.art}</span><h3 class="text-lg font-black">拼字第 ${lvIdx + 1} / ${lvQueue.length} 題</h3></div>
+          <button onclick="speakText('${(q.say || q.word).replace(/'/g, '')}')" class="px-3 py-1.5 rounded-xl bg-sky-100 text-sky-900 text-xs font-bold">🔊 再聽一次</button>
+        </div>
+        <div class="flex gap-2">
+          <input id="lvSpellInp" type="text" placeholder="Type answer" class="border rounded-xl px-3 py-2 flex-1" />
+          <button onclick="answerSpell('${q.word}')" class="px-4 py-2 rounded-xl bg-emerald-600 text-white font-bold">送出</button>
+        </div>
+        <div id="spellFeedback" class="p-3 rounded-xl hidden text-sm font-bold"></div>
+      `;
     }
-    function answerSpell(ans) { const v = (document.getElementById('lvSpellInp').value || '').trim().toLowerCase(); if (v === ans.toLowerCase()) lvCorrect++; lvIdx++; if (lvIdx < lvQueue.length) renderSpellLevel(); else finishMultiLevel(lvIdActive, lvCorrect * 5); }
+
+    function answerSpell(ans) {
+      if (answeredThisQ) return;
+      answeredThisQ = true;
+      const v = (document.getElementById('lvSpellInp').value || '').trim().toLowerCase();
+      const ok = v === ans.toLowerCase();
+      if (ok) lvCorrect++;
+      const fb = document.getElementById('spellFeedback');
+      fb.classList.remove('hidden');
+      fb.className = ok ? 'p-3 rounded-xl bg-emerald-50 text-emerald-800 text-sm font-bold' : 'p-3 rounded-xl bg-rose-50 text-rose-800 text-sm font-bold';
+      fb.textContent = ok ? `✅ 拼對了！(${ans})` : `❌ 不太對喔，正確答案是「${ans}」。`;
+      setTimeout(() => {
+        lvIdx++;
+        if (lvIdx < lvQueue.length) renderSpellLevel();
+        else finishMultiLevel(lvIdActive, lvCorrect * 5);
+      }, 1250);
+    }
 
     // ================= 活動券商店 =================
     function renderTicketShop() {
@@ -566,35 +679,14 @@
       persistCurrentStudentProfile(); renderLobby(); alert('🎉 獲得 1 張地鐵跑酷入場券！');
     }
 
-    // ================= Canvas 60fps 地鐵跑酷引擎 =================
-    const canvas = document.getElementById('subwayCanvas');
-    const ctx = canvas.getContext('2d');
-    let audioCtx = null;
-    function playSfx(freq, dur = 0.09) {
-      try {
-        audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
-        const o = audioCtx.createOscillator(), g = audioCtx.createGain();
-        o.frequency.value = freq; g.gain.value = 0.06;
-        o.connect(g); g.connect(audioCtx.destination);
-        o.start(); o.stop(audioCtx.currentTime + dur);
-      } catch (e) {}
-    }
-
-    const runner = {
-      lane: 1, x: 480, y: 0, vy: 0, jumping: false, sliding: false, slideTimer: 0,
-      running: false, timeLeft: 30, score: 0, target: 'coin', trackScroll: 0,
-      entities: [], spawnAcc: 0, lastTs: 0, fps: 60, rafId: null
-    };
-
-    function laneCenterX(lane, z = 1) {
-      const base = [300, 480, 660][lane];
-      return 480 + (base - 480) * (0.45 + 0.55 * z);
-    }
-    function subwayMoveLane(d) { runner.lane = Math.max(0, Math.min(2, runner.lane + d)); playSfx(420, 0.05); }
-    function subwayJump() { if (!runner.jumping) { runner.jumping = true; runner.vy = 620; playSfx(640, 0.1); } }
-    function subwaySlide() { runner.sliding = true; runner.slideTimer = 0.55; playSfx(260, 0.08); }
+    // ================= Canvas 跑酷 =================
+    const canvas = document.getElementById('subwayCanvas'), ctx = canvas.getContext('2d');
+    const runner = { lane: 1, x: 480, y: 0, vy: 0, jumping: false, sliding: false, slideTimer: 0, running: false, timeLeft: 30, score: 0, target: 'coin', entities: [], spawnAcc: 0, lastTs: 0, fps: 60, rafId: null };
+    function laneCenterX(lane, z = 1) { const base = [300, 480, 660][lane]; return 480 + (base - 480) * (0.45 + 0.55 * z); }
+    function subwayMoveLane(d) { runner.lane = Math.max(0, Math.min(2, runner.lane + d)); }
+    function subwayJump() { if (!runner.jumping) { runner.jumping = true; runner.vy = 620; } }
+    function subwaySlide() { runner.sliding = true; runner.slideTimer = 0.55; }
     function speakCurrentSubwayTarget() { if (runner.target) speakText(runner.target); }
-
     window.addEventListener('keydown', (e) => {
       if (document.getElementById('viewSubway').classList.contains('hidden')) return;
       if (e.key === 'ArrowLeft' || e.key === 'a') subwayMoveLane(-1);
@@ -602,143 +694,77 @@
       if (e.key === 'ArrowUp' || e.key === 'w') subwayJump();
       if (e.key === 'ArrowDown' || e.key === 's') subwaySlide();
     });
-
     function startSubwayRun() {
       const freePlay = document.getElementById('subwayFreePlay').checked;
       if (!freePlay) {
-        if (Number(state.subwayPasses || 0) <= 0) return alert('沒有入場券！可勾選「免費試玩」或到活動券商店兌換。');
+        if (Number(state.subwayPasses || 0) <= 0) return alert('沒有入場券！可勾選「免費試玩」或兌換入場券。');
         state.subwayPasses -= 1; persistCurrentStudentProfile(); renderLobby();
       }
-      runner.lane = 1; runner.x = 480; runner.y = 0; runner.vy = 0;
-      runner.jumping = false; runner.sliding = false; runner.slideTimer = 0;
-      runner.running = true; runner.timeLeft = 30; runner.score = 0;
-      runner.entities = []; runner.spawnAcc = 0; runner.lastTs = performance.now();
+      runner.lane = 1; runner.x = 480; runner.y = 0; runner.vy = 0; runner.jumping = false; runner.sliding = false;
+      runner.running = true; runner.timeLeft = 30; runner.score = 0; runner.entities = []; runner.spawnAcc = 0; runner.lastTs = performance.now();
       runner.target = PHONICS_WORDS[Math.floor(Math.random() * PHONICS_WORDS.length)];
-      speakText(runner.target); playSfx(780, 0.12);
+      speakText(runner.target);
       if (runner.rafId) cancelAnimationFrame(runner.rafId);
       runner.rafId = requestAnimationFrame(subwayLoop);
     }
-
     function spawnSubwayRow() {
-      const lanes = shuffle([0, 1, 2]);
-      const targetLane = lanes[0];
+      const lanes = shuffle([0, 1, 2]), targetLane = lanes[0];
       const distractors = shuffle(PHONICS_WORDS.filter(w => w !== runner.target));
       [0, 1, 2].forEach((l, i) => {
         const isTarget = l === targetLane;
-        runner.entities.push({
-          lane: l, z: 0.05,
-          kind: isTarget ? 'word' : (i === 1 ? 'train' : 'word'),
-          word: isTarget ? runner.target : distractors[i % distractors.length],
-          hit: false
-        });
+        runner.entities.push({ lane: l, z: 0.05, kind: isTarget ? 'word' : (i === 1 ? 'train' : 'word'), word: isTarget ? runner.target : distractors[i % distractors.length], hit: false });
       });
     }
-
     function subwayLoop(ts) {
       const dt = Math.min(0.05, (ts - runner.lastTs) / 1000 || 0.016);
-      runner.lastTs = ts;
-      runner.fps = Math.round(1 / Math.max(0.001, dt));
-
+      runner.lastTs = ts; runner.fps = Math.round(1 / Math.max(0.001, dt));
       if (runner.running) {
         runner.timeLeft -= dt;
-        runner.trackScroll = (runner.trackScroll + dt * 2.2) % 1;
-        const targetX = laneCenterX(runner.lane, 1);
-        runner.x += (targetX - runner.x) * Math.min(1, dt * 16);
-
-        if (runner.jumping) {
-          runner.y += runner.vy * dt; runner.vy -= 1550 * dt;
-          if (runner.y <= 0) { runner.y = 0; runner.jumping = false; runner.vy = 0; }
-        }
-        if (runner.sliding) {
-          runner.slideTimer -= dt;
-          if (runner.slideTimer <= 0) runner.sliding = false;
-        }
-
+        runner.x += (laneCenterX(runner.lane, 1) - runner.x) * Math.min(1, dt * 16);
+        if (runner.jumping) { runner.y += runner.vy * dt; runner.vy -= 1550 * dt; if (runner.y <= 0) { runner.y = 0; runner.jumping = false; runner.vy = 0; } }
+        if (runner.sliding) { runner.slideTimer -= dt; if (runner.slideTimer <= 0) runner.sliding = false; }
         runner.spawnAcc += dt;
         if (runner.spawnAcc >= 1.35) { runner.spawnAcc = 0; spawnSubwayRow(); }
-
         for (let i = runner.entities.length - 1; i >= 0; i--) {
-          const ent = runner.entities[i];
-          ent.z += dt * 0.72;
+          const ent = runner.entities[i]; ent.z += dt * 0.72;
           if (!ent.hit && ent.z >= 0.84 && ent.z <= 1.02 && ent.lane === runner.lane) {
             ent.hit = true;
-            if (ent.kind === 'train' && runner.y < 38) {
-              runner.score = Math.max(0, runner.score - 5); playSfx(160, 0.14);
-            } else if (ent.kind === 'word' && ent.word === runner.target) {
-              runner.score += 10; playSfx(880, 0.1);
-              runner.target = PHONICS_WORDS[Math.floor(Math.random() * PHONICS_WORDS.length)];
-              speakText(runner.target);
+            if (ent.kind === 'train' && runner.y < 38) runner.score = Math.max(0, runner.score - 5);
+            else if (ent.kind === 'word' && ent.word === runner.target) {
+              runner.score += 10; runner.target = PHONICS_WORDS[Math.floor(Math.random() * PHONICS_WORDS.length)]; speakText(runner.target);
             }
           }
           if (ent.z > 1.15) runner.entities.splice(i, 1);
         }
-
         if (runner.timeLeft <= 0) {
           runner.running = false;
           const bonus = Math.floor(runner.score / 2);
           state.coins += bonus; persistCurrentStudentProfile(); renderLobby();
-          playSfx(960, 0.25);
         }
       }
-
       drawSubwayScene();
       runner.rafId = requestAnimationFrame(subwayLoop);
     }
-
     function drawSubwayScene() {
       ctx.clearRect(0, 0, canvas.width, canvas.height);
-      const grad = ctx.createLinearGradient(0, 0, 0, 210);
-      grad.addColorStop(0, '#0f172a'); grad.addColorStop(1, '#1e3a8a');
-      ctx.fillStyle = grad; ctx.fillRect(0, 0, canvas.width, 210);
-      ctx.fillStyle = '#14532d'; ctx.fillRect(0, 210, canvas.width, 230);
-
-      // 透視跑道
-      ctx.fillStyle = '#334155';
-      ctx.beginPath(); ctx.moveTo(410, 210); ctx.lineTo(550, 210); ctx.lineTo(840, 440); ctx.lineTo(120, 440); ctx.closePath(); ctx.fill();
-
-      // 軌道分隔線
+      const grad = ctx.createLinearGradient(0, 0, 0, 200); grad.addColorStop(0, '#0f172a'); grad.addColorStop(1, '#1e3a8a');
+      ctx.fillStyle = grad; ctx.fillRect(0, 0, canvas.width, 200);
+      ctx.fillStyle = '#14532d'; ctx.fillRect(0, 200, canvas.width, 220);
+      ctx.fillStyle = '#334155'; ctx.beginPath(); ctx.moveTo(410, 200); ctx.lineTo(550, 200); ctx.lineTo(840, 420); ctx.lineTo(120, 420); ctx.closePath(); ctx.fill();
       ctx.strokeStyle = '#facc15'; ctx.lineWidth = 3;
-      [0, 1, 2, 3].forEach(i => {
-        const t = i / 3;
-        ctx.beginPath();
-        ctx.moveTo(410 + t * 140, 210);
-        ctx.lineTo(120 + t * 720, 440);
-        ctx.stroke();
-      });
-
-      // 實體（由遠到近）
+      [0, 1, 2, 3].forEach(i => { const t = i / 3; ctx.beginPath(); ctx.moveTo(410 + t * 140, 200); ctx.lineTo(120 + t * 720, 420); ctx.stroke(); });
       runner.entities.sort((a, b) => a.z - b.z).forEach(ent => {
         if (ent.hit) return;
-        const x = laneCenterX(ent.lane, ent.z);
-        const y = 210 + ent.z * 215;
-        const scale = 0.45 + ent.z * 0.85;
-        if (ent.kind === 'train') {
-          ctx.fillStyle = '#ef4444';
-          ctx.fillRect(x - 42 * scale, y - 48 * scale, 84 * scale, 48 * scale);
-          ctx.fillStyle = '#fff'; ctx.font = `bold ${Math.round(14 * scale)}px sans-serif`; ctx.textAlign = 'center';
-          ctx.fillText('TRAIN', x, y - 18 * scale);
-        } else {
-          ctx.fillStyle = ent.word === runner.target ? '#fde047' : '#e2e8f0';
-          ctx.beginPath(); ctx.roundRect(x - 54 * scale, y - 34 * scale, 108 * scale, 34 * scale, 8); ctx.fill();
-          ctx.fillStyle = '#0f172a'; ctx.font = `900 ${Math.round(16 * scale)}px sans-serif`; ctx.textAlign = 'center';
-          ctx.fillText(ent.word, x, y - 11 * scale);
-        }
+        const x = laneCenterX(ent.lane, ent.z), y = 200 + ent.z * 205, scale = 0.45 + ent.z * 0.85;
+        if (ent.kind === 'train') { ctx.fillStyle = '#ef4444'; ctx.fillRect(x - 42 * scale, y - 48 * scale, 84 * scale, 48 * scale); }
+        else { ctx.fillStyle = ent.word === runner.target ? '#fde047' : '#e2e8f0'; ctx.beginPath(); ctx.roundRect(x - 54 * scale, y - 34 * scale, 108 * scale, 34 * scale, 8); ctx.fill(); ctx.fillStyle = '#0f172a'; ctx.font = `900 ${Math.round(16 * scale)}px sans-serif`; ctx.textAlign = 'center'; ctx.fillText(ent.word, x, y - 11 * scale); }
       });
-
-      // 跑者
-      const ry = 395 - runner.y * 0.45;
-      ctx.font = runner.sliding ? '36px sans-serif' : '52px sans-serif';
-      ctx.textAlign = 'center';
-      ctx.fillText(runner.sliding ? '🤸' : '🏃', runner.x, ry);
-
-      // HUD
+      ctx.font = runner.sliding ? '36px sans-serif' : '52px sans-serif'; ctx.textAlign = 'center';
+      ctx.fillText(runner.sliding ? '🤸' : '🏃', runner.x, 380 - runner.y * 0.45);
       ctx.fillStyle = 'rgba(15,23,42,0.75)'; ctx.fillRect(16, 14, 928, 54);
-      ctx.fillStyle = '#fde047'; ctx.font = '900 22px sans-serif'; ctx.textAlign = 'left';
-      ctx.fillText(`🎯 Target: ${runner.target}`, 30, 48);
-      ctx.fillStyle = '#fff'; ctx.textAlign = 'right';
-      ctx.fillText(`⏱️ ${Math.max(0, Math.ceil(runner.timeLeft))}s   Score: ${runner.score}   FPS: ${runner.fps}`, 930, 48);
+      ctx.fillStyle = '#fde047'; ctx.font = '900 22px sans-serif'; ctx.textAlign = 'left'; ctx.fillText(`🎯 Target: ${runner.target}`, 30, 48);
+      ctx.fillStyle = '#fff'; ctx.textAlign = 'right'; ctx.fillText(`⏱️ ${Math.max(0, Math.ceil(runner.timeLeft))}s   Score: ${runner.score}   FPS: ${runner.fps}`, 930, 48);
     }
-    function drawSubwayIdle() { drawSubwayScene(); }
 
     // ================= 10 題口說認證 =================
     let oralQuestions = [], oralIndex = 0, oralAnswers = [], activeRecognizer = null, isRecording = false, pendingReview = null;
@@ -762,6 +788,7 @@
     function startOralExam() { stopRecognizer(); oralQuestions = buildOralQuestions(); oralIndex = 0; oralAnswers = []; pendingReview = null; renderOralQuestion(); }
     function renderOralQuestion() {
       const q = oralQuestions[oralIndex];
+      if (q.speak) speakText(q.speak);
       const choicesHtml = q.choices ? `<div class="mb-3 space-y-2"><button onclick="speakText('${q.speak}')" class="px-4 py-1.5 rounded-xl bg-sky-100 text-sky-900 font-bold text-sm">🔊 Play</button><div class="flex flex-wrap justify-center gap-2">${q.choices.map(c => `<button onclick="document.getElementById('oralTextInput').value='${c}'" class="px-3 py-1.5 rounded-xl border-2 border-amber-300 font-bold text-sm">${c}</button>`).join('')}</div></div>` : '';
       document.getElementById('oralStage').innerHTML = `<div class="text-xs font-bold text-emerald-700 mb-1">Q${oralIndex + 1} / 10</div><div class="text-5xl mb-2">${q.art}</div><h3 class="text-xl font-black mb-1">${q.q}</h3><p class="text-sm text-slate-500 mb-3">${q.guide}</p>${choicesHtml}<div id="recStatusBanner" class="hidden my-2 inline-flex items-center gap-2 px-3 py-1 rounded-full bg-rose-50 text-rose-700 text-xs font-bold"><span class="w-2 h-2 rounded-full bg-rose-600 rec-dot"></span>Recording...</div><div class="flex flex-wrap justify-center gap-2 max-w-xl mx-auto"><button onclick="toggleSpeechRecording()" class="px-4 py-2 rounded-xl bg-rose-600 text-white font-bold">🎙️ Record</button><input id="oralTextInput" type="text" placeholder="Speak or type" class="border rounded-xl px-3 py-2 flex-1" /><button onclick="evaluateOralReview()" class="px-4 py-2 rounded-xl bg-emerald-600 text-white font-bold">Score</button></div><div id="oralReviewPanel" class="hidden mt-4 p-4 rounded-xl bg-slate-50 border max-w-xl mx-auto text-left space-y-2"><div id="reviewScoreBadge" class="font-black text-emerald-700"></div><div id="reviewTranscript" class="text-sm"></div><div class="flex gap-2 justify-end"><button onclick="renderOralQuestion()" class="px-3 py-1.5 rounded-xl bg-amber-100 text-amber-900 font-bold text-xs">Retry</button><button onclick="confirmOralNext()" class="px-4 py-1.5 rounded-xl bg-sky-600 text-white font-bold text-xs">${oralIndex + 1 < 10 ? 'Next →' : 'Finish'}</button></div></div>`;
     }
@@ -818,9 +845,7 @@
       const k = getStudentKey(cls, seat);
       if (state.studentProfiles[k]) { state.studentProfiles[k].gameScores = {}; state.studentProfiles[k].completedLevels = []; state.studentProfiles[k].gameTotalScore = 0; }
       if (state.student && getStudentKey(state.student.cls, state.student.seat) === k) { state.gameScores = {}; state.completedLevels = []; state.gameTotalScore = 0; renderLobby(); }
-      saveState();
-      if (state.config.gasUrl) fetch(state.config.gasUrl, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ key: state.config.bridgeKey, action: 'resetGameProgress', cls, seatNo: seat }) }).catch(() => {});
-      alert(`已刪除 ${cls}班 ${seat}號 遊戲成績`);
+      saveState(); alert(`已刪除 ${cls}班 ${seat}號 遊戲成績`);
     }
     function deleteStudentOralScore() {
       const cls = document.getElementById('delClass').value.trim(), seat = Number(document.getElementById('delSeat').value);
@@ -829,9 +854,7 @@
       if (state.studentProfiles[k]) { state.studentProfiles[k].oralScore = null; state.studentProfiles[k].oralUnlocked = false; }
       state.records = state.records.filter(r => !(String(r.cls).trim() === cls && Number(r.seatNo) === seat));
       if (state.student && getStudentKey(state.student.cls, state.student.seat) === k) { state.oralScore = null; state.oralUnlocked = false; renderLobby(); }
-      saveState(); renderTeacherRecordsList(state.records);
-      if (state.config.gasUrl) fetch(state.config.gasUrl, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ key: state.config.bridgeKey, action: 'resetOralScore', cls, seatNo: seat, col: '期末考口試' }) }).catch(() => {});
-      alert(`已刪除 ${cls}班 ${seat}號 口試成績`);
+      saveState(); renderTeacherRecordsList(state.records); alert(`已刪除 ${cls}班 ${seat}號 口試成績`);
     }
     function renderTeacherRecordsList(records) { const el = document.getElementById('teacherRecordsList'); el.innerHTML = records.length ? records.map(r => `<div class="p-2.5 flex justify-between text-xs"><span>${r.cls}班 ${r.seatNo}號 ${r.studentName}</span><b>${r.totalScore} 分</b></div>`).join('') : '<div class="p-3 text-xs text-slate-400">無紀錄</div>'; }
     function saveTeacherConfig() { state.config.gasUrl = document.getElementById('cfgGasUrl').value.trim(); state.config.bridgeKey = document.getElementById('cfgKey').value.trim(); state.config.examTag = document.getElementById('cfgExamTag').value.trim(); saveState(); alert('已儲存'); }
