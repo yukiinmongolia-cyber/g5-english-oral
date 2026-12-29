@@ -75,6 +75,7 @@
         <span id="ticketBadge" class="hidden px-3 py-1 rounded-full bg-lime-200 text-emerald-950 font-black">🎟️ 0</span>
         <span id="gameScoreBadge" class="hidden px-3 py-1 rounded-full bg-white/15 text-white font-bold">Total: 0</span>
         <span id="studentBadge" class="px-3 py-1 rounded-full bg-white/20 text-white font-semibold">Guest / 未登入</span>
+        <button id="headerResetBtn" onclick="forceResetSession()" class="hidden px-3 py-1.5 rounded-xl bg-white/20 hover:bg-white/30 text-white font-bold btn-pop">重登 · Reset</button>
         <button onclick="openTeacherModal()" class="px-3 py-1.5 rounded-xl bg-amber-400 text-slate-950 font-extrabold btn-pop">教師後台 · Teacher</button>
       </div>
     </div>
@@ -91,9 +92,14 @@
         <input id="inpClass" type="text" placeholder="班級 Class (e.g. 506)" class="border rounded-xl px-3 py-2.5 text-base" />
         <input id="inpSeat" type="number" min="1" max="60" placeholder="座號 Seat (e.g. 3)" class="border rounded-xl px-3 py-2.5 text-base" />
       </div>
-      <button onclick="loginStudent()" class="w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-black text-base btn-pop">
-        站上起跑線 · Start
-      </button>
+      <div class="space-y-2">
+        <button onclick="loginStudent()" class="w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-black text-base btn-pop">
+          站上起跑線 · Start
+        </button>
+        <button onclick="clearCacheAndReload()" class="w-full py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs btn-pop">
+          清除本機快取 · Clear Cache
+        </button>
+      </div>
     </section>
 
     <!-- 主控台 -->
@@ -139,7 +145,7 @@
             <div class="text-xs text-slate-500">選手 · Player</div>
             <div id="lobbyStudentText" class="text-sm font-black text-emerald-900 mt-0.5">-</div>
           </div>
-          <button onclick="logoutStudent()" class="text-xs text-slate-500 underline self-end mt-2">切換 · Switch</button>
+          <button onclick="forceResetSession()" class="text-xs text-rose-600 font-bold underline self-end mt-2">切換 / 重登 · Switch</button>
         </div>
       </div>
 
@@ -261,6 +267,7 @@
   <script>
     const PASS_ORAL_SCORE = 60;
     const SUBWAY_TICKET_GOAL = 5;
+    const STORAGE_KEY = 'g5_stadium_state_v8';
     const DEFAULT_CONFIG = {
       gasUrl: 'https://script.google.com/macros/s/AKfycbyY8mbYd5pLq6LFYiWuzPOrRTdLU6PhjESQj-AcZ_doa5_z_iKu5mBSc98UrIbGFkDaVA/exec',
       bridgeKey: 'yuki1997',
@@ -316,7 +323,6 @@
       return a;
     }
 
-    // 美式發音（只播 1 遍）
     function pickAmericanVoice() {
       if (!('speechSynthesis' in window)) return null;
       const voices = window.speechSynthesis.getVoices() || [];
@@ -354,11 +360,11 @@
     }
     function loadState() {
       try {
-        const saved = JSON.parse(localStorage.getItem('g5_stadium_state_v7') || '{}');
+        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
         state = { ...state, ...saved, config: { ...DEFAULT_CONFIG, ...(saved.config || {}) } };
       } catch (e) {}
     }
-    function saveState() { localStorage.setItem('g5_stadium_state_v7', JSON.stringify(state)); }
+    function saveState() { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }
     function getStudentKey(cls, seat) { return `${String(cls).trim()}_${Number(seat)}`; }
     function persistCurrentStudentProfile() {
       if (!state.student) return;
@@ -386,7 +392,7 @@
         state.ownedTickets = [...(prof.ownedTickets || [])]; state.subwayPasses = Number(prof.subwayPasses || 0);
       } else {
         state.oralScore = null; state.oralUnlocked = false; state.completedLevels = [];
-        state.gameScores = {}; state.gameTotalScore = 0; state.coins = 30; state.ownedTickets = []; state.subwayPasses = 0;
+        state.gameScores = {}; state.gameTotalScore = 0; state.coins = 0; state.ownedTickets = []; state.subwayPasses = 0;
       }
       try {
         const url = state.config.gasUrl, key = encodeURIComponent(state.config.bridgeKey);
@@ -404,6 +410,12 @@
             state.oralScore = oralData.oralScore;
             state.oralUnlocked = !!oralData.passed || oralData.oralScore >= PASS_ORAL_SCORE;
           }
+          const gpRes = await fetch(`${url}${sep}action=getGameProgress&key=${key}&cls=${encodeURIComponent(cls)}&no=${seat}`);
+          const gpData = await gpRes.json();
+          if (gpData && gpData.ok && gpData.scores) {
+            state.gameScores = gpData.scores;
+            state.gameTotalScore = Number(gpData.total || 0);
+          }
         }
       } catch (e) {}
       persistCurrentStudentProfile();
@@ -411,17 +423,35 @@
     }
 
     function logoutStudent() {
-      state.student = null; saveState();
+      stopRecognizer();
+      runner.running = false;
+      if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+      state.student = null;
+      saveState();
       document.getElementById('lobbyView').classList.add('hidden');
       document.getElementById('loginCard').classList.remove('hidden');
+      document.getElementById('headerResetBtn').classList.add('hidden');
       document.getElementById('studentBadge').textContent = 'Guest / 未登入';
       ['coinBadge', 'ticketBadge', 'gameScoreBadge'].forEach(id => document.getElementById(id).classList.add('hidden'));
+    }
+
+    function forceResetSession() {
+      logoutStudent();
+      document.getElementById('inpClass').value = '';
+      document.getElementById('inpSeat').value = '';
+      document.getElementById('inpClass').focus();
+    }
+
+    function clearCacheAndReload() {
+      ['g5_stadium_state_v6', 'g5_stadium_state_v7', STORAGE_KEY].forEach(k => localStorage.removeItem(k));
+      location.reload();
     }
 
     function renderLobby() {
       if (!state.student) return;
       document.getElementById('loginCard').classList.add('hidden');
       document.getElementById('lobbyView').classList.remove('hidden');
+      document.getElementById('headerResetBtn').classList.remove('hidden');
       const totalGame = Object.values(state.gameScores || {}).reduce((a, b) => a + Number(b || 0), 0);
       state.gameTotalScore = totalGame;
       const uniqueTickets = new Set(state.ownedTickets || []).size;
@@ -527,7 +557,6 @@
         lvQueue = shuffle(pool).slice(0, 5).map(w => ({ kind: 'spell', art: '☁️', word: w }));
         renderSpellLevel();
       } else if (id === 6) {
-        // 關卡 6：純文法，不自動播音
         const bank = [
           { sub: 'He', base: 'go jogging', ans: 'goes jogging', wrong: 'go jogging' },
           { sub: 'She', base: 'listen to music', ans: 'listens to music', wrong: 'listen to music' },
@@ -549,7 +578,6 @@
         }));
         renderMcqLevel();
       } else if (id === 8) {
-        // 關卡 8：前句播音（1 遍），不顯示前句文字，只給問句讓學生回答
         const bank = [
           { art: '🚲', audio: 'Tom rides a bike in his free time.', question: 'What does Tom do in his free time?', ans: 'ride a bike', opts: ['ride a bike', 'go to bed', 'take a shower'] },
           { art: '🏫', audio: 'Amy goes to school at 7:30 a.m.', question: 'When does Amy go to school?', ans: 'at 7:30 a.m.', opts: ['at 7:30 a.m.', 'at 9:30 p.m.', 'by bus'] },
@@ -562,7 +590,6 @@
         }));
         renderMcqLevel();
       } else if (id === 9) {
-        // 關卡 9：補上主詞的完整句型聽寫
         const bank = [
           { say: 'I am from Taiwan.', frame: 'I am ____ Taiwan.', ans: 'from' },
           { say: 'I go to school by bus.', frame: 'I go to school ____ bus.', ans: 'by' },
@@ -571,7 +598,6 @@
         lvQueue = shuffle(bank).map(b => ({ kind: 'spell', art: '🚌', frame: b.frame, word: b.ans, say: b.say }));
         renderSpellLevel();
       } else {
-        // 關卡 10：雙人對戰，不自動播音
         const bank = [
           { q: 'What do you do in your free time?', ans: 'I ride a bike.', opts: ['I ride a bike.', 'I am 10.'] },
           { q: 'Where are you from?', ans: 'I am from Taiwan.', opts: ['I am from Taiwan.', 'At 7:30.'] },
@@ -850,8 +876,32 @@
     function retryPendingSync() { const q = [...state.pendingSync]; state.pendingSync = []; q.forEach(p => sendOralScoreToSheet(p, p.details || [])); }
     function syncGameScoreToSheet(levelId, levelScore, totalScore) {
       if (!state.student || !state.config.gasUrl) return;
-      fetch(state.config.gasUrl, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ key: state.config.bridgeKey, action: 'saveGameProgress', cls: state.student.cls, seatNo: Number(state.student.seat), studentName: state.student.name, levelId, levelScore, gameScores: state.gameScores, gameTotalScore: totalScore }) })
-        .then(() => { document.getElementById('gameSyncStatus').textContent = '✅ Synced'; }).catch(() => {});
+      const statusEl = document.getElementById('gameSyncStatus');
+      const payload = {
+        key: state.config.bridgeKey,
+        action: 'saveGameProgress',
+        cls: String(state.student.cls).trim(),
+        no: Number(state.student.seat),
+        seatNo: Number(state.student.seat),
+        name: state.student.name,
+        studentName: state.student.name,
+        gameId: Number(levelId),
+        levelId: Number(levelId),
+        score: Number(levelScore),
+        levelScore: Number(levelScore),
+        total: Number(totalScore),
+        gameTotalScore: Number(totalScore),
+        scores: state.gameScores,
+        gameScores: state.gameScores
+      };
+      fetch(state.config.gasUrl, {
+        method: 'POST',
+        mode: 'no-cors',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify(payload)
+      })
+        .then(() => { if (statusEl) statusEl.textContent = '✅ Sent to Sheet'; })
+        .catch(() => { if (statusEl) statusEl.textContent = '⚠️ Send Failed'; });
     }
 
     // ================= 教師後台 =================
