@@ -98,7 +98,6 @@
 
     <!-- 主控台 -->
     <section id="lobbyView" class="hidden space-y-6">
-      <!-- 上排大區：10 題期末口說認證入口 -->
       <div class="oral-hero rounded-3xl p-6 text-white flex flex-col lg:flex-row items-start lg:items-center justify-between gap-4">
         <div class="flex items-center gap-4">
           <div class="text-5xl bg-white/15 rounded-2xl p-3.5">🎤</div>
@@ -119,7 +118,6 @@
         </div>
       </div>
 
-      <!-- 數據列 -->
       <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
         <div class="track-card p-4">
           <div class="text-xs text-slate-500">關卡總分 · Game Total</div>
@@ -145,19 +143,16 @@
         </div>
       </div>
 
-      <!-- 分頁籤 -->
       <div class="flex flex-wrap gap-2">
         <button onclick="switchTab('levels')" class="px-4 py-2.5 rounded-xl bg-emerald-700 text-white font-bold btn-pop">🏟️ 10 道關卡 · Levels</button>
         <button onclick="switchTab('shop')" class="px-4 py-2.5 rounded-xl bg-amber-400 text-slate-950 font-extrabold btn-pop">🎟️ 活動券商店 · Ticket Shop</button>
         <button onclick="switchTab('subway')" class="px-4 py-2.5 rounded-xl bg-sky-600 text-white font-bold btn-pop">🚇 地鐵跑酷 · Subway Run (Canvas)</button>
       </div>
 
-      <!-- 分頁 1：10 道關卡 -->
       <div id="viewLevels" class="space-y-4">
         <div id="levelsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3"></div>
       </div>
 
-      <!-- 分頁 2：活動券商店 -->
       <div id="viewShop" class="hidden track-card p-6 space-y-4">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div>
@@ -169,7 +164,6 @@
         <div id="ticketShopGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3"></div>
       </div>
 
-      <!-- 分頁 3：地鐵跑酷 -->
       <div id="viewSubway" class="hidden track-card p-6 space-y-4">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div>
@@ -180,7 +174,7 @@
             <label class="inline-flex items-center gap-1.5 text-xs font-bold bg-slate-100 px-3 py-1.5 rounded-xl cursor-pointer">
               <input id="subwayFreePlay" type="checkbox" checked class="rounded" /> 免費試玩 / Free Play
             </label>
-            <button onclick="speakCurrentSubwayTarget()" class="px-3 py-1.5 rounded-xl bg-amber-200 text-amber-950 text-xs font-bold btn-pop">🔊 Listen</button>
+            <button onclick="speakAmericanTwice(runner.target, 0.85)" class="px-3 py-1.5 rounded-xl bg-amber-200 text-amber-950 text-xs font-bold btn-pop">🔊 聽兩遍 (US)</button>
             <button onclick="startSubwayRun()" class="px-4 py-2 rounded-xl bg-sky-600 text-white font-black btn-pop">開跑 · Start Run</button>
           </div>
         </div>
@@ -193,7 +187,6 @@
         </div>
       </div>
 
-      <!-- 口說認證區 -->
       <div id="viewOral" class="hidden track-card p-6 space-y-5">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div>
@@ -210,7 +203,7 @@
     </section>
   </main>
 
-  <!-- 關卡作答彈窗（點關卡後直接跳出，不再跑到最下面） -->
+  <!-- 關卡作答彈窗 -->
   <div id="levelModal" class="fixed inset-0 z-50 hidden bg-black/60 flex items-center justify-center p-4">
     <div class="bg-white rounded-3xl max-w-2xl w-full p-6 space-y-4 shadow-2xl border-4 border-emerald-400">
       <div class="flex items-center justify-between">
@@ -296,16 +289,16 @@
       { id: 'bed', label: 'go to bed', third: 'goes to bed', time: '9:30 p.m.', emoji: '🛏️' }
     ];
     const LEVELS = [
-      { id: 1, title: '聽音選活動 · Listen', skills: '🎧 聽力', art: '🎧' },
-      { id: 2, title: '活動配對 · Match', skills: '🔗 配對', art: '🔗' },
-      { id: 3, title: '找字偵探 · Word Hunt', skills: '🔍 找字', art: '🔍' },
-      { id: 4, title: 'oi/oy 聽辨 · Phonics', skills: '🪙 聽力', art: '🪙' },
-      { id: 5, title: 'ou/ow 拼字 · Spell', skills: '☁️ 拼寫', art: '☁️' },
-      { id: 6, title: '三單配對 · Grammar', skills: '🧩 配對', art: '🧩' },
-      { id: 7, title: '作息找時間 · Time', skills: '⏰ 找字', art: '⏰' },
-      { id: 8, title: '圖文閱讀 · Reading', skills: '📖 閱讀', art: '📖' },
-      { id: 9, title: 'U1-U2 聽寫 · Dictation', skills: '🚌 聽寫', art: '🚌' },
-      { id: 10, title: '雙人對戰 · Duel', skills: '⚔️ 口試解鎖', art: '⚔️' }
+      { id: 1, title: '聽音選活動 · Listen', skills: '🎧 播2遍', art: '🎧' },
+      { id: 2, title: '重組句子 · Build', skills: '🧱 排句', art: '🧱' },
+      { id: 3, title: '聽字找格 · Hunt', skills: '🔍 盲聽', art: '🔍' },
+      { id: 4, title: 'oi/oy 聽辨 · Phonics', skills: '🪙 播2遍', art: '🪙' },
+      { id: 5, title: 'ou/ow 拼字 · Spell', skills: '☁️ 盲聽', art: '☁️' },
+      { id: 6, title: '三單文法 · Grammar', skills: '🧩 辨析', art: '🧩' },
+      { id: 7, title: '作息時間 · Time', skills: '⏰ 播2遍', art: '⏰' },
+      { id: 8, title: '圖文閱讀 · Reading', skills: '📖 理解', art: '📖' },
+      { id: 9, title: 'U1-U2 聽寫 · Dictation', skills: '🚌 播2遍', art: '🚌' },
+      { id: 10, title: '雙人對戰 · Duel', skills: '⚔️ 解鎖', art: '⚔️' }
     ];
 
     let state = {
@@ -322,6 +315,47 @@
       }
       return a;
     }
+
+    // 美式發音選聲器 + 自動播放兩遍
+    let speechTimer = null;
+    function pickAmericanVoice() {
+      if (!('speechSynthesis' in window)) return null;
+      const voices = window.speechSynthesis.getVoices() || [];
+      const prefs = [
+        v => /en-US/i.test(v.lang) && /Google US English/i.test(v.name),
+        v => /en-US/i.test(v.lang) && /Samantha|Alex|Ava|Allison|Jenny|Aria/i.test(v.name),
+        v => /en-US/i.test(v.lang)
+      ];
+      for (const fn of prefs) {
+        const found = voices.find(fn);
+        if (found) return found;
+      }
+      return null;
+    }
+    function speakOnce(text, rate = 0.86, onEnd = null) {
+      if (!('speechSynthesis' in window)) return;
+      const u = new SpeechSynthesisUtterance(String(text || '').replace(/'/g, ''));
+      u.lang = 'en-US';
+      u.rate = rate;
+      const v = pickAmericanVoice();
+      if (v) u.voice = v;
+      if (onEnd) u.onend = onEnd;
+      window.speechSynthesis.speak(u);
+    }
+    function speakAmericanTwice(text, rate = 0.86) {
+      if (!('speechSynthesis' in window) || !text) return;
+      clearTimeout(speechTimer);
+      window.speechSynthesis.cancel();
+      speakOnce(text, rate, () => {
+        speechTimer = setTimeout(() => {
+          speakOnce(text, rate);
+        }, 700);
+      });
+    }
+    if ('speechSynthesis' in window) {
+      window.speechSynthesis.onvoiceschanged = () => pickAmericanVoice();
+    }
+
     function buildMcqOptions(correctItem, pool, getKey, getLabel, count = 4) {
       const distractors = shuffle(pool.filter(x => getKey(x) !== getKey(correctItem))).slice(0, count - 1);
       return shuffle([correctItem, ...distractors]).map(x => ({
@@ -331,18 +365,11 @@
     }
     function loadState() {
       try {
-        const saved = JSON.parse(localStorage.getItem('g5_stadium_state_v5') || '{}');
+        const saved = JSON.parse(localStorage.getItem('g5_stadium_state_v6') || '{}');
         state = { ...state, ...saved, config: { ...DEFAULT_CONFIG, ...(saved.config || {}) } };
       } catch (e) {}
     }
-    function saveState() { localStorage.setItem('g5_stadium_state_v5', JSON.stringify(state)); }
-    function speakText(text) {
-      if (!('speechSynthesis' in window)) return;
-      window.speechSynthesis.cancel();
-      const u = new SpeechSynthesisUtterance(String(text || '').replace(/'/g, ''));
-      u.lang = 'en-US'; u.rate = 0.9;
-      window.speechSynthesis.speak(u);
-    }
+    function saveState() { localStorage.setItem('g5_stadium_state_v6', JSON.stringify(state)); }
     function getStudentKey(cls, seat) { return `${String(cls).trim()}_${Number(seat)}`; }
     function persistCurrentStudentProfile() {
       if (!state.student) return;
@@ -433,7 +460,7 @@
     }
     function openOralSection() { switchTab('oral'); startOralExam(); }
 
-    // ================= 10 道關卡（彈窗作答 + 自動播音 + 對錯回饋） =================
+    // ================= 10 道關卡（防洩題 + 排句 + 播兩遍） =================
     function renderLevelsGrid() {
       const grid = document.getElementById('levelsGrid');
       grid.innerHTML = LEVELS.map(lv => {
@@ -447,9 +474,9 @@
         </button>`;
       }).join('');
     }
-    function closeLevelModal() { document.getElementById('levelModal').classList.add('hidden'); }
+    function closeLevelModal() { clearTimeout(speechTimer); if ('speechSynthesis' in window) window.speechSynthesis.cancel(); document.getElementById('levelModal').classList.add('hidden'); }
 
-    let lvQueue = [], lvIdx = 0, lvCorrect = 0, lvIdActive = 1, matchPicked = null, matchPaired = 0, matchTotal = 4, answeredThisQ = false;
+    let lvQueue = [], lvIdx = 0, lvCorrect = 0, lvIdActive = 1, answeredThisQ = false, builderPicked = [];
 
     function finishMultiLevel(id, earned) {
       const prev = Number((state.gameScores && state.gameScores[id]) || 0);
@@ -475,27 +502,27 @@
       document.getElementById('levelModal').classList.remove('hidden');
 
       if (id === 1) {
-        // 聽音選活動：不顯示答案圖示，進題自動播音，選項必含正解
         lvQueue = shuffle(FREE_TIME_ACTS).slice(0, 5).map(t => ({
-          kind: 'mcq', art: '🎧', prompt: 'Listen carefully and choose the activity:',
-          speak: `She ${t.third} in her free time.`,
-          answerText: t.label,
+          kind: 'mcq', art: '🎧', prompt: '盲聽兩遍，選出她自由時間做的事：',
+          speak: `She ${t.third} in her free time.`, answerText: t.label,
           opts: buildMcqOptions(t, FREE_TIME_ACTS, x => x.id, x => x.label, 4)
         }));
         renderMcqLevel();
       } else if (id === 2) {
-        const pairs = shuffle(FREE_TIME_ACTS).slice(0, 4);
-        matchPicked = null; matchPaired = 0; matchTotal = pairs.length;
-        document.getElementById('levelStage').innerHTML = `
-          <p class="text-sm text-slate-600">先點左邊原形動詞，再點右邊對應的三單動詞（共 4 組）。</p>
-          <div id="matchFeedback" class="text-sm font-bold text-sky-700 min-h-[20px]"></div>
-          <div class="grid grid-cols-2 gap-4">
-            <div class="space-y-2">${shuffle(pairs).map(p => `<button onclick="pickPair('L','${p.id}',this)" class="w-full p-3 rounded-xl border-2 font-bold text-left">${p.label}</button>`).join('')}</div>
-            <div class="space-y-2">${shuffle(pairs).map(p => `<button onclick="pickPair('R','${p.id}',this)" class="w-full p-3 rounded-xl border-2 font-bold text-left">${p.third}</button>`).join('')}</div>
-          </div>`;
+        // Lv.2 改為「重組句子（Sentence Builder）」
+        const sentences = [
+          ['She', 'goes', 'jogging', 'every', 'day.'],
+          ['He', 'listens', 'to', 'music', 'at', 'night.'],
+          ['I', 'go', 'to', 'school', 'by', 'bus.'],
+          ['She', 'does', 'her', 'homework', 'at', 'five.'],
+          ['We', 'are', 'from', 'Taiwan.']
+        ];
+        lvQueue = shuffle(sentences).map(tokens => ({ kind: 'build', tokens }));
+        renderBuildLevel();
       } else if (id === 3) {
+        // Lv.3 盲聽找字（不印出目標單字，改由美式發音播兩遍）
         lvQueue = shuffle(PHONICS_WORDS).slice(0, 5).map(w => ({
-          kind: 'mcq', art: '🔍', prompt: `Find the word: "${w}"`,
+          kind: 'mcq', art: '🔍', prompt: '盲聽兩遍，找出你聽到的單字：',
           speak: w, answerText: w,
           opts: buildMcqOptions(w, PHONICS_WORDS, x => x, x => x, 4)
         }));
@@ -503,7 +530,7 @@
       } else if (id === 4) {
         const pool = ['coin','oil','point','soil','boy','joy','soybeans','toy'];
         lvQueue = shuffle(pool).slice(0, 5).map(w => ({
-          kind: 'mcq', art: '🪙', prompt: 'Listen to the oi / oy sound:',
+          kind: 'mcq', art: '🪙', prompt: '盲聽 oi / oy 發音（播兩遍）：',
           speak: w, answerText: w,
           opts: buildMcqOptions(w, pool, x => x, x => x, 4)
         }));
@@ -528,7 +555,7 @@
         renderMcqLevel();
       } else if (id === 7) {
         lvQueue = shuffle(ROUTINE_ACTS).slice(0, 5).map(r => ({
-          kind: 'mcq', art: r.emoji, prompt: `What time does she ${r.label.replace('my ', 'her ')}?`,
+          kind: 'mcq', art: r.emoji, prompt: `聽句子選時間（播兩遍）：`,
           speak: `She ${r.third} at ${r.time}.`, answerText: r.time,
           opts: buildMcqOptions(r, ROUTINE_ACTS, x => x.time, x => x.time, 4)
         }));
@@ -567,36 +594,62 @@
       }
     }
 
-    function pickPair(side, id, btn) {
-      const fb = document.getElementById('matchFeedback');
-      if (side === 'L') {
-        matchPicked = { id, btn };
-        btn.classList.add('border-emerald-600', 'bg-emerald-50');
-      } else if (matchPicked) {
-        if (matchPicked.id === id) {
-          btn.classList.add('border-emerald-600', 'bg-emerald-100');
-          matchPicked.btn.disabled = true; btn.disabled = true;
-          matchPaired++;
-          fb.className = 'text-sm font-bold text-emerald-700';
-          fb.textContent = `✅ 配對成功 (${matchPaired}/${matchTotal})`;
-          if (matchPaired >= matchTotal) setTimeout(() => finishMultiLevel(2, 20), 600);
-        } else {
-          fb.className = 'text-sm font-bold text-rose-600';
-          fb.textContent = '❌ 配對不符，請再試一次！';
-          matchPicked.btn.classList.remove('border-emerald-600', 'bg-emerald-50');
-        }
-        matchPicked = null;
-      }
+    function renderBuildLevel() {
+      answeredThisQ = false;
+      builderPicked = [];
+      const q = lvQueue[lvIdx];
+      const bank = shuffle(q.tokens.map((t, i) => ({ id: i, text: t })));
+      window._buildBank = bank;
+      drawBuildUi(q.tokens.join(' '));
+    }
+    function drawBuildUi(targetSentence) {
+      const q = lvQueue[lvIdx];
+      const pickedHtml = builderPicked.map((item, idx) => `<button onclick="removeBuildToken(${idx}, '${targetSentence.replace(/'/g, '')}')" class="px-3 py-1.5 rounded-xl bg-emerald-600 text-white font-bold text-sm">${item.text}</button>`).join('');
+      const bankHtml = window._buildBank.map((item, idx) => {
+        const used = builderPicked.some(p => p.id === item.id);
+        return `<button ${used ? 'disabled' : ''} onclick="addBuildToken(${idx}, '${targetSentence.replace(/'/g, '')}')" class="px-3 py-2 rounded-xl border-2 font-bold text-sm ${used ? 'opacity-30' : 'border-emerald-200 hover:bg-emerald-50'}">${item.text}</button>`;
+      }).join('');
+      document.getElementById('levelStage').innerHTML = `
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-3"><span class="text-4xl">🧱</span><h3 class="text-lg font-black">重組句子第 ${lvIdx + 1} / ${lvQueue.length} 題</h3></div>
+          <button onclick="speakAmericanTwice('${targetSentence.replace(/'/g, '')}', 0.86)" class="px-3 py-1.5 rounded-xl bg-sky-100 text-sky-900 text-xs font-bold">🔊 聽兩遍</button>
+        </div>
+        <div class="min-h-[54px] p-3 rounded-2xl bg-slate-50 border-2 border-dashed border-emerald-300 flex flex-wrap gap-2">${pickedHtml || '<span class="text-slate-400 text-sm">點下方單字卡排成正確句子</span>'}</div>
+        <div class="flex flex-wrap gap-2">${bankHtml}</div>
+        <div class="flex gap-2">
+          <button onclick="submitBuild('${targetSentence.replace(/'/g, '')}')" class="px-4 py-2 rounded-xl bg-emerald-600 text-white font-bold">檢查句子</button>
+          <button onclick="builderPicked=[];drawBuildUi('${targetSentence.replace(/'/g, '')}');" class="px-3 py-2 rounded-xl bg-slate-200 text-slate-800 font-bold text-sm">重排</button>
+        </div>
+        <div id="buildFeedback" class="p-3 rounded-xl hidden text-sm font-bold"></div>
+      `;
+    }
+    function addBuildToken(idx, targetSentence) { builderPicked.push(window._buildBank[idx]); drawBuildUi(targetSentence); }
+    function removeBuildToken(idx, targetSentence) { builderPicked.splice(idx, 1); drawBuildUi(targetSentence); }
+    function submitBuild(targetSentence) {
+      if (answeredThisQ) return;
+      answeredThisQ = true;
+      const attempt = builderPicked.map(x => x.text).join(' ');
+      const ok = attempt === targetSentence;
+      if (ok) lvCorrect++;
+      const fb = document.getElementById('buildFeedback');
+      fb.classList.remove('hidden');
+      fb.className = ok ? 'p-3 rounded-xl bg-emerald-50 text-emerald-800 text-sm font-bold' : 'p-3 rounded-xl bg-rose-50 text-rose-800 text-sm font-bold';
+      fb.textContent = ok ? `✅ 句子正確！` : `❌ 正確句子是：「${targetSentence}」`;
+      speakAmericanTwice(targetSentence, 0.88);
+      setTimeout(() => { lvIdx++; if (lvIdx < lvQueue.length) renderBuildLevel(); else finishMultiLevel(2, lvCorrect * 5); }, 1500);
     }
 
     function renderMcqLevel() {
       answeredThisQ = false;
       const q = lvQueue[lvIdx];
-      speakText(q.speak);
+      speakAmericanTwice(q.speak, 0.84);
       document.getElementById('levelStage').innerHTML = `
-        <div class="flex items-center justify-between">
+        <div class="flex items-center justify-between gap-2">
           <div class="flex items-center gap-3"><span class="text-4xl">${q.art}</span><h3 class="text-lg font-black">第 ${lvIdx + 1} / ${lvQueue.length} 題</h3></div>
-          <button onclick="speakText('${q.speak.replace(/'/g, '')}')" class="px-3 py-1.5 rounded-xl bg-sky-100 text-sky-900 text-xs font-bold">🔊 再聽一次</button>
+          <div class="flex gap-1.5">
+            <button onclick="speakAmericanTwice('${q.speak.replace(/'/g, '')}', 0.84)" class="px-3 py-1.5 rounded-xl bg-sky-100 text-sky-900 text-xs font-bold">🔊 再聽兩遍</button>
+            <button onclick="speakAmericanTwice('${q.speak.replace(/'/g, '')}', 0.72)" class="px-3 py-1.5 rounded-xl bg-amber-100 text-amber-950 text-xs font-bold">🐢 慢速兩遍</button>
+          </div>
         </div>
         <p class="font-bold text-slate-900">${q.prompt}</p>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -605,7 +658,6 @@
         <div id="mcqFeedback" class="p-3 rounded-xl hidden text-sm font-bold"></div>
       `;
     }
-
     function answerMcq(ok, pickedLabel, correctLabel, idx) {
       if (answeredThisQ) return;
       answeredThisQ = true;
@@ -613,30 +665,19 @@
       const fb = document.getElementById('mcqFeedback');
       fb.classList.remove('hidden');
       const btn = document.getElementById('mcqBtn_' + idx);
-      if (ok) {
-        btn.classList.add('bg-emerald-100', 'border-emerald-600');
-        fb.className = 'p-3 rounded-xl bg-emerald-50 text-emerald-800 text-sm font-bold';
-        fb.textContent = `✅ 答對了！(${pickedLabel})`;
-      } else {
-        btn.classList.add('bg-rose-100', 'border-rose-600');
-        fb.className = 'p-3 rounded-xl bg-rose-50 text-rose-800 text-sm font-bold';
-        fb.textContent = `❌ 答錯了！你選了「${pickedLabel}」，正確答案是「${correctLabel}」。`;
-      }
-      setTimeout(() => {
-        lvIdx++;
-        if (lvIdx < lvQueue.length) renderMcqLevel();
-        else finishMultiLevel(lvIdActive, lvCorrect * 5);
-      }, 1250);
+      if (ok) { btn.classList.add('bg-emerald-100', 'border-emerald-600'); fb.className = 'p-3 rounded-xl bg-emerald-50 text-emerald-800 text-sm font-bold'; fb.textContent = `✅ 答對了！(${pickedLabel})`; }
+      else { btn.classList.add('bg-rose-100', 'border-rose-600'); fb.className = 'p-3 rounded-xl bg-rose-50 text-rose-800 text-sm font-bold'; fb.textContent = `❌ 答錯了！正確答案是「${correctLabel}」。`; }
+      setTimeout(() => { lvIdx++; if (lvIdx < lvQueue.length) renderMcqLevel(); else finishMultiLevel(lvIdActive, lvCorrect * 5); }, 1300);
     }
 
     function renderSpellLevel() {
       answeredThisQ = false;
       const q = lvQueue[lvIdx];
-      speakText(q.say || q.word);
+      speakAmericanTwice(q.say || q.word, 0.82);
       document.getElementById('levelStage').innerHTML = `
-        <div class="flex items-center justify-between">
-          <div class="flex items-center gap-3"><span class="text-4xl">${q.art}</span><h3 class="text-lg font-black">拼字第 ${lvIdx + 1} / ${lvQueue.length} 題</h3></div>
-          <button onclick="speakText('${(q.say || q.word).replace(/'/g, '')}')" class="px-3 py-1.5 rounded-xl bg-sky-100 text-sky-900 text-xs font-bold">🔊 再聽一次</button>
+        <div class="flex items-center justify-between gap-2">
+          <div class="flex items-center gap-3"><span class="text-4xl">${q.art}</span><h3 class="text-lg font-black">盲聽拼字第 ${lvIdx + 1} / ${lvQueue.length} 題</h3></div>
+          <button onclick="speakAmericanTwice('${(q.say || q.word).replace(/'/g, '')}', 0.78)" class="px-3 py-1.5 rounded-xl bg-sky-100 text-sky-900 text-xs font-bold">🔊 再聽兩遍</button>
         </div>
         <div class="flex gap-2">
           <input id="lvSpellInp" type="text" placeholder="Type answer" class="border rounded-xl px-3 py-2 flex-1" />
@@ -645,7 +686,6 @@
         <div id="spellFeedback" class="p-3 rounded-xl hidden text-sm font-bold"></div>
       `;
     }
-
     function answerSpell(ans) {
       if (answeredThisQ) return;
       answeredThisQ = true;
@@ -655,12 +695,8 @@
       const fb = document.getElementById('spellFeedback');
       fb.classList.remove('hidden');
       fb.className = ok ? 'p-3 rounded-xl bg-emerald-50 text-emerald-800 text-sm font-bold' : 'p-3 rounded-xl bg-rose-50 text-rose-800 text-sm font-bold';
-      fb.textContent = ok ? `✅ 拼對了！(${ans})` : `❌ 不太對喔，正確答案是「${ans}」。`;
-      setTimeout(() => {
-        lvIdx++;
-        if (lvIdx < lvQueue.length) renderSpellLevel();
-        else finishMultiLevel(lvIdActive, lvCorrect * 5);
-      }, 1250);
+      fb.textContent = ok ? `✅ 拼對了！(${ans})` : `❌ 正確答案是「${ans}」。`;
+      setTimeout(() => { lvIdx++; if (lvIdx < lvQueue.length) renderSpellLevel(); else finishMultiLevel(lvIdActive, lvCorrect * 5); }, 1300);
     }
 
     // ================= 活動券商店 =================
@@ -686,7 +722,6 @@
     function subwayMoveLane(d) { runner.lane = Math.max(0, Math.min(2, runner.lane + d)); }
     function subwayJump() { if (!runner.jumping) { runner.jumping = true; runner.vy = 620; } }
     function subwaySlide() { runner.sliding = true; runner.slideTimer = 0.55; }
-    function speakCurrentSubwayTarget() { if (runner.target) speakText(runner.target); }
     window.addEventListener('keydown', (e) => {
       if (document.getElementById('viewSubway').classList.contains('hidden')) return;
       if (e.key === 'ArrowLeft' || e.key === 'a') subwayMoveLane(-1);
@@ -703,7 +738,7 @@
       runner.lane = 1; runner.x = 480; runner.y = 0; runner.vy = 0; runner.jumping = false; runner.sliding = false;
       runner.running = true; runner.timeLeft = 30; runner.score = 0; runner.entities = []; runner.spawnAcc = 0; runner.lastTs = performance.now();
       runner.target = PHONICS_WORDS[Math.floor(Math.random() * PHONICS_WORDS.length)];
-      speakText(runner.target);
+      speakAmericanTwice(runner.target, 0.86);
       if (runner.rafId) cancelAnimationFrame(runner.rafId);
       runner.rafId = requestAnimationFrame(subwayLoop);
     }
@@ -731,7 +766,7 @@
             ent.hit = true;
             if (ent.kind === 'train' && runner.y < 38) runner.score = Math.max(0, runner.score - 5);
             else if (ent.kind === 'word' && ent.word === runner.target) {
-              runner.score += 10; runner.target = PHONICS_WORDS[Math.floor(Math.random() * PHONICS_WORDS.length)]; speakText(runner.target);
+              runner.score += 10; runner.target = PHONICS_WORDS[Math.floor(Math.random() * PHONICS_WORDS.length)]; speakAmericanTwice(runner.target, 0.86);
             }
           }
           if (ent.z > 1.15) runner.entities.splice(i, 1);
@@ -781,15 +816,15 @@
         { qNo: 3, art: '⏰', q: 'What time do you get up?', guide: 'I get up at ____.', hint: 'a.m.' },
         { qNo: 4, art: actR4.emoji, q: `What time do you ${actR4.label}?`, guide: `I ${actR4.label} at ${actR4.time}.`, hint: 'at' },
         { qNo: 5, art: `${gender === 'boy' ? '👦' : '👧'} ${actR5.emoji}`, q: `What time does ${pro} ${actR5.label.replace('my ', pos + ' ')}?`, guide: `${pro[0].toUpperCase() + pro.slice(1)} ${actR5.third} at ${actR5.time}.`, hint: 'at' },
-        ...p5.map((w, i) => ({ qNo: 6 + i, art: '🔊', q: 'Listen & repeat phonics word:', guide: 'Pick & repeat aloud.', speak: w, choices: shuffle([w, ...shuffle(PHONICS_WORDS.filter(x => x !== w)).slice(0, 3)]), hint: w }))
+        ...p5.map((w, i) => ({ qNo: 6 + i, art: '🔊', q: '盲聽兩遍並覆讀單字：', guide: 'Pick & repeat aloud.', speak: w, choices: shuffle([w, ...shuffle(PHONICS_WORDS.filter(x => x !== w)).slice(0, 3)]), hint: w }))
       ];
     }
     function stopRecognizer() { if (activeRecognizer) { try { activeRecognizer.stop(); } catch (e) {} activeRecognizer = null; } isRecording = false; }
     function startOralExam() { stopRecognizer(); oralQuestions = buildOralQuestions(); oralIndex = 0; oralAnswers = []; pendingReview = null; renderOralQuestion(); }
     function renderOralQuestion() {
       const q = oralQuestions[oralIndex];
-      if (q.speak) speakText(q.speak);
-      const choicesHtml = q.choices ? `<div class="mb-3 space-y-2"><button onclick="speakText('${q.speak}')" class="px-4 py-1.5 rounded-xl bg-sky-100 text-sky-900 font-bold text-sm">🔊 Play</button><div class="flex flex-wrap justify-center gap-2">${q.choices.map(c => `<button onclick="document.getElementById('oralTextInput').value='${c}'" class="px-3 py-1.5 rounded-xl border-2 border-amber-300 font-bold text-sm">${c}</button>`).join('')}</div></div>` : '';
+      if (q.speak) speakAmericanTwice(q.speak, 0.84);
+      const choicesHtml = q.choices ? `<div class="mb-3 space-y-2"><button onclick="speakAmericanTwice('${q.speak}', 0.84)" class="px-4 py-1.5 rounded-xl bg-sky-100 text-sky-900 font-bold text-sm">🔊 聽兩遍</button><div class="flex flex-wrap justify-center gap-2">${q.choices.map(c => `<button onclick="document.getElementById('oralTextInput').value='${c}'" class="px-3 py-1.5 rounded-xl border-2 border-amber-300 font-bold text-sm">${c}</button>`).join('')}</div></div>` : '';
       document.getElementById('oralStage').innerHTML = `<div class="text-xs font-bold text-emerald-700 mb-1">Q${oralIndex + 1} / 10</div><div class="text-5xl mb-2">${q.art}</div><h3 class="text-xl font-black mb-1">${q.q}</h3><p class="text-sm text-slate-500 mb-3">${q.guide}</p>${choicesHtml}<div id="recStatusBanner" class="hidden my-2 inline-flex items-center gap-2 px-3 py-1 rounded-full bg-rose-50 text-rose-700 text-xs font-bold"><span class="w-2 h-2 rounded-full bg-rose-600 rec-dot"></span>Recording...</div><div class="flex flex-wrap justify-center gap-2 max-w-xl mx-auto"><button onclick="toggleSpeechRecording()" class="px-4 py-2 rounded-xl bg-rose-600 text-white font-bold">🎙️ Record</button><input id="oralTextInput" type="text" placeholder="Speak or type" class="border rounded-xl px-3 py-2 flex-1" /><button onclick="evaluateOralReview()" class="px-4 py-2 rounded-xl bg-emerald-600 text-white font-bold">Score</button></div><div id="oralReviewPanel" class="hidden mt-4 p-4 rounded-xl bg-slate-50 border max-w-xl mx-auto text-left space-y-2"><div id="reviewScoreBadge" class="font-black text-emerald-700"></div><div id="reviewTranscript" class="text-sm"></div><div class="flex gap-2 justify-end"><button onclick="renderOralQuestion()" class="px-3 py-1.5 rounded-xl bg-amber-100 text-amber-900 font-bold text-xs">Retry</button><button onclick="confirmOralNext()" class="px-4 py-1.5 rounded-xl bg-sky-600 text-white font-bold text-xs">${oralIndex + 1 < 10 ? 'Next →' : 'Finish'}</button></div></div>`;
     }
     function toggleSpeechRecording() {
