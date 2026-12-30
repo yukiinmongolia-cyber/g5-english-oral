@@ -84,11 +84,21 @@
   <main class="max-w-6xl mx-auto px-4 py-6 space-y-6">
     
     <!-- 登入卡 -->
-  <div class="space-y-2">
-        <button onclick="loginStudent()" class="w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-black text-base btn-pop">
-          站上起跑線 · Start
-        </button>
-      </div>  
+    <section id="loginCard" class="track-card p-6 max-w-md mx-auto space-y-4">
+      <div>
+        <h2 class="text-xl font-black text-emerald-900 mb-1">🏃 選手檢錄 · Player Check-in</h2>
+        <p class="text-sm text-slate-600">
+          只需輸入<b>班級</b>與<b>座號</b>即可進入（Class &amp; Seat No. only）。老師在 U 欄填入成績後重登，即可解鎖關卡 10。
+        </p>
+      </div>
+      <div class="grid grid-cols-2 gap-3">
+        <input id="inpClass" type="text" placeholder="班級 Class (e.g. 506)" class="border rounded-xl px-3 py-2.5 text-base" />
+        <input id="inpSeat" type="number" min="1" max="60" placeholder="座號 Seat (e.g. 3)" class="border rounded-xl px-3 py-2.5 text-base" />
+      </div>
+      <button onclick="loginStudent()" class="w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-black text-base btn-pop">
+        站上起跑線 · Start
+      </button>
+    </section>  
 
     <!-- 主控台 -->
     <section id="lobbyView" class="hidden space-y-6">
@@ -937,6 +947,10 @@
     function clearLocalRecords() { state.records = []; saveState(); renderTeacherRecordsList([]); }
 
     loadState();
+    ['inpClass', 'inpSeat'].forEach(id => {
+      const el = document.getElementById(id);
+      if (el) el.addEventListener('keydown', e => { if (e.key === 'Enter') loginStudent(); });
+    });
     if (state.student) renderLobby();
   </script>
 </body>
