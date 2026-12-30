@@ -267,7 +267,7 @@
     const SUBWAY_TICKET_GOAL = 5;
     const STORAGE_KEY = 'g5_stadium_state_v8';
     const DEFAULT_CONFIG = {
-      gasUrl: 'https://script.google.com/macros/s/AKfycbyY8mbYd5pLq6LFYiWuzPOrRTdLU6PhjESQj-AcZ_doa5_z_iKu5mBSc98UrIbGFkDaVA/exec',
+      gasUrl: 'https://script.google.com/macros/s/AKfycbyG_1umOGNcTzHW-CUckhPEOO8-BF_YMXXdLZSOKjqWUKohVu1ehThVLs3AwfA5L2ezWw/exec',
       bridgeKey: 'yuki1997',
       examTag: 'G5期末口說'
     };
@@ -430,8 +430,13 @@
           state.oralUnlocked = !!oralData.passed || oralData.oralScore >= PASS_ORAL_SCORE;
         }
         if (gpData && gpData.ok && gpData.scores) {
-          state.gameScores = gpData.scores;
-          state.gameTotalScore = Number(gpData.total || 0);
+          const merged = { ...(state.gameScores || {}) };
+          for (let i = 1; i <= 10; i++) {
+            const rv = Number(gpData.scores[i] ?? gpData.scores[String(i)] ?? 0);
+            merged[i] = Math.max(Number(merged[i] || 0), rv);
+          }
+          state.gameScores = merged;
+          state.gameTotalScore = Object.values(merged).reduce((a, b) => a + Number(b || 0), 0);
         }
 
         persistCurrentStudentProfile();
@@ -878,20 +883,124 @@
       state.oralScore = total; state.oralUnlocked = total >= PASS_ORAL_SCORE;
       const rec = { time: new Date().toLocaleString('zh-TW'), cls: state.student.cls, seatNo: state.student.seat, studentName: state.student.name, totalScore: total, details: oralAnswers, synced: false };
       state.records.unshift(rec); persistCurrentStudentProfile(); renderLobby(); sendOralScoreToSheet(rec, oralAnswers);
-      document.getElementById('oralStage').innerHTML = `<div class="text-xl font-black text-emerald-700">🎉 Oral Score: ${total} / 100</div>`;
+      document.getElementById('oralStage').innerHTML = `
+        <div class="space-y-3">
+          <div class="text-2xl font-black text-emerald-700">🎉 Oral Score: ${total} / 100</div>
+          <div class="flex justify-center gap-2">
+            <button onclick="sendOralScoreToSheet({ cls: state.student.cls, seatNo: state.student.seat, studentName: state.student.name, totalScore: ${total} }, oralAnswers)" class="px-4 py-2 rounded-xl bg-emerald-600 text-white font-bold btn-pop">📤 重新匯入 Google Sheet (U 欄)</button>
+            <button onclick="startOralExam()" class="px-4 py-2 rounded-xl bg-slate-200 text-slate-800 font-bold btn-pop">重新測驗</button>
+          </div>
+        </div>`;
     }
-    function sendOralScoreToSheet(record, details) {
-      const payload = { key: state.config.bridgeKey, action: 'saveOralScore', grade: 'G5', examTag: state.config.examTag, cls: record.cls, seatNo: Number(record.seatNo), studentName: record.studentName, totalScore: Number(record.totalScore), keepHighest: true, details };
-      fetch(state.config.gasUrl, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(payload) })
-        .then(() => { record.synced = true; document.getElementById('syncStatus').textContent = '✅ Synced to U'; persistCurrentStudentProfile(); }).catch(() => { state.pendingSync.push(payload); saveState(); });
+    async function postToGas(payload, statusEl) {
+      const url = (state.config.gasUrl || '').trim();
+      if (!url) {
+        if (statusEl) statusEl.textContent = '⚠️ 未設定 GAS URL';
+        return { ok: false, reason: 'no_url' };
+      }
+      const body = JSON.stringify({ key: (state.config.bridgeKey || '').trim(), ...payload });
+      try {
+        const res = await fetch(url, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body
+        });
+        const text = await res.text();
+        try {
+          const json = JSON.parse(text);
+          if (json && json.ok === false) {
+            if (statusEl) statusEl.textContent = `⚠️ ${json.error || json.message || '寫入失敗'}`;
+            return { ok: false, data: json };
+          }
+          if (statusEl) statusEl.textContent = '✅ 已同步至 Google Sheet';
+          return { ok: true, data: json };
+        } catch (_) {
+          if (res.ok) {
+            if (statusEl) statusEl.textContent = '✅ 已送出至 Google Sheet';
+            return { ok: true };
+          }
+          if (statusEl) statusEl.textContent = `⚠️ HTTP ${res.status}`;
+          return { ok: false, status: res.status };
+        }
+      } catch (err) {
+        // 退回 no-cors（與三年級版相容，避免 CORS 阻擋時完全不送出）
+        try {
+          await fetch(url, {
+            method: 'POST',
+            mode: 'no-cors',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body
+          });
+          if (statusEl) statusEl.textContent = '📤 已送出(no-cors)，請核對試算表';
+          return { ok: true, opaque: true };
+        } catch (err2) {
+          if (statusEl) statusEl.textContent = '❌ 連線失敗，已暫存待補送';
+          return { ok: false, error: String(err2) };
+        }
+      }
     }
-    function retryPendingSync() { const q = [...state.pendingSync]; state.pendingSync = []; q.forEach(p => sendOralScoreToSheet(p, p.details || [])); }
-    function syncGameScoreToSheet(levelId, levelScore, totalScore) {
+
+    async function sendOralScoreToSheet(record, details) {
+      const statusEl = document.getElementById('syncStatus');
+      const total = Math.round(Number(record.totalScore) || 0);
+      const cls = String(record.cls).trim();
+      const seatNo = Number(record.seatNo);
+      const payload = {
+        action: 'saveOralScore',
+        sheetName: 'OralExam',
+        grade: 'G5',
+        examTag: state.config.examTag,
+        cls,
+        no: seatNo,
+        seatNo,
+        name: record.studentName,
+        studentName: record.studentName,
+        totalScore: total,
+        score: total,
+        keepHighest: true,
+        details
+      };
+      const res1 = await postToGas(payload, statusEl);
+      // 同步嘗試寫入三年級相同的 setScores (U 欄「期末考口試」) 介面，若 GAS 支援則雙保險
+      const res2 = await postToGas({
+        action: 'setScores',
+        col: '期末考口試',
+        cls,
+        items: [{ no: seatNo, value: total }]
+      }, null);
+
+      if (res1.ok || res2.ok) {
+        record.synced = true;
+        persistCurrentStudentProfile();
+      } else {
+        state.pendingSync.push(payload);
+        saveState();
+      }
+    }
+
+    function retryPendingSync() {
+      const q = [...state.pendingSync];
+      state.pendingSync = [];
+      saveState();
+      if (!q.length && state.student && state.oralScore !== null) {
+        sendOralScoreToSheet({
+          cls: state.student.cls,
+          seatNo: state.student.seat,
+          studentName: state.student.name,
+          totalScore: state.oralScore
+        }, []);
+        return;
+      }
+      q.forEach(p => sendOralScoreToSheet(p, p.details || []));
+    }
+
+    async function syncGameScoreToSheet(levelId, levelScore, totalScore) {
       if (!state.student || !state.config.gasUrl) return;
       const statusEl = document.getElementById('gameSyncStatus');
       const payload = {
-        key: state.config.bridgeKey,
         action: 'saveGameProgress',
+        sheetName: 'GameProgress',
+        grade: 'G5',
         cls: String(state.student.cls).trim(),
         no: Number(state.student.seat),
         seatNo: Number(state.student.seat),
@@ -906,14 +1015,7 @@
         scores: state.gameScores,
         gameScores: state.gameScores
       };
-      fetch(state.config.gasUrl, {
-        method: 'POST',
-        mode: 'no-cors',
-        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-        body: JSON.stringify(payload)
-      })
-        .then(() => { if (statusEl) statusEl.textContent = '✅ Sent to Sheet'; })
-        .catch(() => { if (statusEl) statusEl.textContent = '⚠️ Send Failed'; });
+      await postToGas(payload, statusEl);
     }
 
     // ================= 教師後台 =================
