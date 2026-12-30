@@ -82,25 +82,13 @@
   </header>
 
   <main class="max-w-6xl mx-auto px-4 py-6 space-y-6">
+    
     <!-- 登入卡 -->
-    <section id="loginCard" class="track-card p-6 max-w-md mx-auto">
-      <h2 class="text-xl font-black text-emerald-900 mb-1">🏃 選手檢錄 · Player Check-in</h2>
-      <p class="text-sm text-slate-600 mb-4">
-        只需輸入<b>班級</b>與<b>座號</b>即可進入（Class &amp; Seat No. only）。老師在 U 欄填入成績後重登，即可解鎖關卡 10。
-      </p>
-      <div class="grid grid-cols-2 gap-3 mb-4">
-        <input id="inpClass" type="text" placeholder="班級 Class (e.g. 506)" class="border rounded-xl px-3 py-2.5 text-base" />
-        <input id="inpSeat" type="number" min="1" max="60" placeholder="座號 Seat (e.g. 3)" class="border rounded-xl px-3 py-2.5 text-base" />
-      </div>
-      <div class="space-y-2">
+  <div class="space-y-2">
         <button onclick="loginStudent()" class="w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-black text-base btn-pop">
           站上起跑線 · Start
         </button>
-        <button onclick="clearCacheAndReload()" class="w-full py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs btn-pop">
-          清除本機快取 · Clear Cache
-        </button>
-      </div>
-    </section>
+      </div>  
 
     <!-- 主控台 -->
     <section id="lobbyView" class="hidden space-y-6">
@@ -383,43 +371,62 @@
       const cls = document.getElementById('inpClass').value.trim();
       const seat = Number(document.getElementById('inpSeat').value);
       if (!cls || !seat) return alert('請輸入班級與座號！');
+
       const prof = state.studentProfiles[getStudentKey(cls, seat)];
       state.student = { cls, seat, name: (prof && prof.name) || `${seat}號` };
       if (prof) {
-        state.oralScore = prof.oralScore ?? null; state.oralUnlocked = !!prof.oralUnlocked;
-        state.completedLevels = [...(prof.completedLevels || [])]; state.gameScores = { ...(prof.gameScores || {}) };
-        state.gameTotalScore = Number(prof.gameTotalScore || 0); state.coins = Number(prof.coins || 0);
-        state.ownedTickets = [...(prof.ownedTickets || [])]; state.subwayPasses = Number(prof.subwayPasses || 0);
+        state.oralScore = prof.oralScore ?? null;
+        state.oralUnlocked = !!prof.oralUnlocked;
+        state.completedLevels = [...(prof.completedLevels || [])];
+        state.gameScores = { ...(prof.gameScores || {}) };
+        state.gameTotalScore = Number(prof.gameTotalScore || 0);
+        state.coins = Number(prof.coins || 0);
+        state.ownedTickets = [...(prof.ownedTickets || [])];
+        state.subwayPasses = Number(prof.subwayPasses || 0);
       } else {
-        state.oralScore = null; state.oralUnlocked = false; state.completedLevels = [];
-        state.gameScores = {}; state.gameTotalScore = 0; state.coins = 0; state.ownedTickets = []; state.subwayPasses = 0;
+        state.oralScore = null;
+        state.oralUnlocked = false;
+        state.completedLevels = [];
+        state.gameScores = {};
+        state.gameTotalScore = 0;
+        state.coins = 0;
+        state.ownedTickets = [];
+        state.subwayPasses = 0;
       }
-      try {
-        const url = state.config.gasUrl, key = encodeURIComponent(state.config.bridgeKey);
-        if (url) {
-          const sep = url.includes('?') ? '&' : '?';
-          const rosterRes = await fetch(`${url}${sep}action=roster&key=${key}&cls=${encodeURIComponent(cls)}`);
-          const rosterData = await rosterRes.json();
-          if (rosterData && Array.isArray(rosterData.rows)) {
-            const found = rosterData.rows.find(r => Number(r.no) === seat);
-            if (found && found.name) state.student.name = found.name;
-          }
-          const oralRes = await fetch(`${url}${sep}action=checkOralUnlock&key=${key}&cls=${encodeURIComponent(cls)}&seatNo=${seat}`);
-          const oralData = await oralRes.json();
-          if (oralData && oralData.ok && typeof oralData.oralScore === 'number') {
-            state.oralScore = oralData.oralScore;
-            state.oralUnlocked = !!oralData.passed || oralData.oralScore >= PASS_ORAL_SCORE;
-          }
-          const gpRes = await fetch(`${url}${sep}action=getGameProgress&key=${key}&cls=${encodeURIComponent(cls)}&no=${seat}`);
-          const gpData = await gpRes.json();
-          if (gpData && gpData.ok && gpData.scores) {
-            state.gameScores = gpData.scores;
-            state.gameTotalScore = Number(gpData.total || 0);
-          }
-        }
-      } catch (e) {}
+
+      // 先立刻進入大廳，不用讓學生盯著登入頁發呆
       persistCurrentStudentProfile();
       renderLobby();
+
+      // 背景同時平行抓取 3 份資料（比原本依序等快 3 倍）
+      try {
+        const url = state.config.gasUrl;
+        const key = encodeURIComponent(state.config.bridgeKey);
+        if (!url) return;
+        const sep = url.includes('?') ? '&' : '?';
+
+        const [rosterData, oralData, gpData] = await Promise.all([
+          fetch(`${url}${sep}action=roster&key=${key}&cls=${encodeURIComponent(cls)}`).then(r => r.json()).catch(() => null),
+          fetch(`${url}${sep}action=checkOralUnlock&key=${key}&cls=${encodeURIComponent(cls)}&seatNo=${seat}`).then(r => r.json()).catch(() => null),
+          fetch(`${url}${sep}action=getGameProgress&key=${key}&cls=${encodeURIComponent(cls)}&no=${seat}`).then(r => r.json()).catch(() => null)
+        ]);
+
+        if (rosterData && Array.isArray(rosterData.rows)) {
+          const found = rosterData.rows.find(r => Number(r.no) === seat);
+          if (found && found.name) state.student.name = found.name;
+        }
+        if (oralData && oralData.ok && typeof oralData.oralScore === 'number') {
+          state.oralScore = oralData.oralScore;
+          state.oralUnlocked = !!oralData.passed || oralData.oralScore >= PASS_ORAL_SCORE;
+        }
+        if (gpData && gpData.ok && gpData.scores) {
+          state.gameScores = gpData.scores;
+          state.gameTotalScore = Number(gpData.total || 0);
+        }
+
+        persistCurrentStudentProfile();
+        renderLobby();
+      } catch (e) {}
     }
 
     function logoutStudent() {
@@ -440,11 +447,6 @@
       document.getElementById('inpClass').value = '';
       document.getElementById('inpSeat').value = '';
       document.getElementById('inpClass').focus();
-    }
-
-    function clearCacheAndReload() {
-      ['g5_stadium_state_v6', 'g5_stadium_state_v7', STORAGE_KEY].forEach(k => localStorage.removeItem(k));
-      location.reload();
     }
 
     function renderLobby() {
